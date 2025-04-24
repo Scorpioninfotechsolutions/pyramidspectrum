@@ -1,0 +1,684 @@
+import React, { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
+import './Home.css';
+import '../common/CarouselControls.css';
+import { Carousel } from 'react-bootstrap';
+import AnimatedButton from '../common/AnimatedButton';
+import CollisionButton from '../common/CollisionButton';
+import { useNavigate } from 'react-router-dom';
+
+// Import testimonials data
+import { testimonials } from '../../data/testimonials';
+
+const Home: React.FC = () => {
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState('online');
+  const [scholarshipTab, setScholarshipTab] = useState('online');
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const [scholarshipIndex, setScholarshipIndex] = useState(0);
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const [tabDirection, setTabDirection] = useState('');
+  const [expandedFaq, setExpandedFaq] = useState<number | null>(0); // First FAQ is expanded by default
+  const [faqAnimating, setFaqAnimating] = useState(false); // Track animation state
+
+  const handleTestimonialSelect = (selectedIndex: number) => {
+    setTestimonialIndex(selectedIndex);
+  };
+  
+  const handleScholarshipSelect = (selectedIndex: number) => {
+    setScholarshipIndex(selectedIndex);
+  };
+
+  const handleFaqToggle = (index: number) => {
+    if (faqAnimating) return; // Prevent toggle during animation
+
+    setFaqAnimating(true);
+    
+    if (expandedFaq === index) {
+      // First start animation for closing
+      setExpandedFaq(null);
+    } else {
+      // Opening: Update immediately for smooth animation
+      setExpandedFaq(index);
+    }
+    
+    // Reset animation flag after animation completes
+    setTimeout(() => {
+      setFaqAnimating(false);
+    }, 450); // Match with animation duration in CSS
+  };
+  
+  // FAQ data
+  const faqItems = [
+    {
+      question: "What courses does SPECTRUM offer?",
+      answer: "SPECTRUM offers a comprehensive range of courses including IIT-JEE preparation, NEET coaching, Academic courses for classes 6-12, English language programs, and personality development courses. Our courses are available in both online and offline formats to suit different learning preferences."
+    },
+    {
+      question: "How do I enroll in a SPECTRUM course?",
+      answer: "Enrolling in a SPECTRUM course is easy. You can browse our courses on the website, select the one that fits your needs, and complete the registration process online. Alternatively, you can visit our centers in person or contact our academic counselors for personalized guidance on choosing the right course."
+    },
+    {
+      question: "Are scholarships available for SPECTRUM courses?",
+      answer: "Yes, SPECTRUM offers scholarships of up to 90% based on merit and performance in our scholarship tests. These tests are conducted regularly and are free to register for. The scholarship amount varies depending on your performance in these tests."
+    },
+    {
+      question: "What is SPECTRUM's teaching methodology?",
+      answer: "SPECTRUM's teaching methodology is based on 35+ years of experience and focuses on conceptual clarity, problem-solving skills, and regular assessment. Our expert faculty use a blend of traditional teaching methods and modern technology to ensure effective learning. We provide comprehensive study materials, doubt resolution services, and regular mentorship to help students excel."
+    },
+    {
+      question: "How can I contact SPECTRUM for more information?",
+      answer: "You can contact SPECTRUM through our website by filling out the contact form, calling our helpline numbers listed on the Contact page, or by visiting any of our centers in person. Our team of academic counselors is available to address all your queries regarding courses, admissions, and more."
+    }
+  ];
+  
+  // Add an effect to check screen size and normalize card heights
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsSmallScreen(window.innerWidth < 768);
+    };
+    
+    const normalizeCardHeights = () => {
+      // Calculate max height across all testimonial cards
+      let maxHeight = 0;
+      
+      // First, reset all cards to auto height and find the tallest one
+      document.querySelectorAll('.testimonial-card').forEach(card => {
+        (card as HTMLElement).style.height = 'auto';
+        const cardHeight = (card as HTMLElement).offsetHeight;
+        maxHeight = Math.max(maxHeight, cardHeight);
+      });
+      
+      // Then set all cards to the same height
+      if (maxHeight > 0) {
+        document.querySelectorAll('.testimonial-card').forEach(card => {
+          (card as HTMLElement).style.height = `${maxHeight}px`;
+        });
+      }
+    };
+
+    // Initial check
+    checkScreenSize();
+    
+    // Run once after render and when carousel index changes
+    setTimeout(normalizeCardHeights, 300);
+    
+    // Add event listeners
+    window.addEventListener('resize', checkScreenSize);
+    window.addEventListener('resize', normalizeCardHeights);
+    
+    // Clean up
+    return () => {
+      window.removeEventListener('resize', checkScreenSize);
+      window.removeEventListener('resize', normalizeCardHeights);
+    };
+  }, [testimonialIndex]);
+
+  // Add auto-scroll effect for testimonials
+  useEffect(() => {
+    // Set up auto-scrolling timer
+    const autoScrollTimer = setInterval(() => {
+      // Calculate next index with wrapping
+      const maxIndex = isSmallScreen ? testimonials.length : Math.ceil(testimonials.length / 2);
+      const nextIndex = (testimonialIndex + 1) % maxIndex;
+      
+      // Set next index directly for smooth transition
+      setTestimonialIndex(nextIndex);
+    }, 3000);
+    
+    // Clean up timer on unmount
+    return () => {
+      clearInterval(autoScrollTimer);
+    };
+  }, [testimonialIndex, isSmallScreen]);
+
+  // Add effect to reset the tab direction after animation completes
+  useEffect(() => {
+    if (tabDirection) {
+      const timer = setTimeout(() => {
+        setTabDirection('');
+      }, 600); // Slightly longer than the animation duration
+      
+      return () => clearTimeout(timer);
+    }
+  }, [tabDirection]);
+
+  // Function to generate testimonial slides based on screen size
+  const renderTestimonialSlides = () => {
+    if (isSmallScreen) {
+      // Single testimonial per slide for mobile
+      return testimonials.map((testimonial) => (
+        <Carousel.Item key={testimonial.id}>
+          <div className="row testimonial-row">
+            <div className="col-12">
+              <div className="testimonial-card">
+                <div className="testimonial-content">
+                  <div className="quote-icon">
+                    <i className="fas fa-quote-left"></i>
+                  </div>
+                  <p>"{testimonial.text}"</p>
+                </div>
+                <div className="testimonial-author">
+                  <div className="author-img">
+                    <img src={testimonial.image} alt={testimonial.name} />
+                  </div>
+                  <div className="author-info">
+                    <h4>{testimonial.name}</h4>
+                    <p>{testimonial.credential}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Carousel.Item>
+      ));
+    } else {
+      // Two testimonials per slide for desktop
+      const slides = [];
+      for (let i = 0; i < testimonials.length; i += 2) {
+        const firstTestimonial = testimonials[i];
+        const secondTestimonial = testimonials[i + 1];
+        
+        if (secondTestimonial) {
+          slides.push(
+            <Carousel.Item key={`slide-${i}`}>
+              <div className="row testimonial-row">
+                <div className="col-md-6 mb-4 mb-md-0">
+                  <div className="testimonial-card">
+                    <div className="testimonial-content">
+                      <div className="quote-icon">
+                        <i className="fas fa-quote-left"></i>
+                      </div>
+                      <p>"{firstTestimonial.text}"</p>
+                    </div>
+                    <div className="testimonial-author">
+                      <div className="author-img">
+                        <img src={firstTestimonial.image} alt={firstTestimonial.name} />
+                      </div>
+                      <div className="author-info">
+                        <h4>{firstTestimonial.name}</h4>
+                        <p>{firstTestimonial.credential}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-md-6">
+                  <div className="testimonial-card">
+                    <div className="testimonial-content">
+                      <div className="quote-icon">
+                        <i className="fas fa-quote-left"></i>
+                      </div>
+                      <p>"{secondTestimonial.text}"</p>
+                    </div>
+                    <div className="testimonial-author">
+                      <div className="author-img">
+                        <img src={secondTestimonial.image} alt={secondTestimonial.name} />
+                      </div>
+                      <div className="author-info">
+                        <h4>{secondTestimonial.name}</h4>
+                        <p>{secondTestimonial.credential}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Carousel.Item>
+          );
+        } else {
+          // Handle odd number of testimonials
+          slides.push(
+            <Carousel.Item key={`slide-${i}`}>
+              <div className="row testimonial-row">
+                <div className="col-md-6 mb-4 mb-md-0">
+                  <div className="testimonial-card">
+                    <div className="testimonial-content">
+                      <div className="quote-icon">
+                        <i className="fas fa-quote-left"></i>
+                      </div>
+                      <p>"{firstTestimonial.text}"</p>
+                    </div>
+                    <div className="testimonial-author">
+                      <div className="author-img">
+                        <img src={firstTestimonial.image} alt={firstTestimonial.name} />
+                      </div>
+                      <div className="author-info">
+                        <h4>{firstTestimonial.name}</h4>
+                        <p>{firstTestimonial.credential}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Carousel.Item>
+          );
+        }
+      }
+      return slides;
+    }
+  };
+
+  // Updated handler for scholarship section
+  const handleScholarshipTabClick = (tab: string) => {
+    setScholarshipTab(tab);
+    navigate('/course-registration');
+  };
+
+  // Add modified handleTabChange function to navigate to registration page
+  const handleTabChange = (tab: string) => {
+    // Determine the direction of the transition
+    if ((activeTab === 'online' && tab === 'offline') || 
+        (activeTab === 'offline' && tab === 'online')) {
+      setTabDirection(activeTab === 'online' ? 'slide-left' : 'slide-right');
+      
+      // Set the active tab after a small delay to allow the animation to start
+      setTimeout(() => {
+        setActiveTab(tab);
+      }, 50);
+    } else {
+      setActiveTab(tab);
+    }
+  };
+
+  return (
+    <div className="home-page">
+      <Helmet>
+        <title>SPECTRUM Education - Excellence in Academic & Skill Development Since 2006</title>
+        <meta name="description" content="SPECTRUM Education provides expert coaching for NEET, IIT-JEE, Olympiads with expert faculty. Also offering Spoken English, Handwriting, Calligraphy, and Personality Development courses." />
+        <meta name="keywords" content="NEET coaching, IIT-JEE preparation, Spoken English courses, handwriting classes, calligraphy, personality development, online education, SPECTRUM education" />
+        <link rel="canonical" href="/" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            "name": "SPECTRUM Education",
+            "url": "https://www.spectrum-education.com",
+            "logo": "https://www.spectrum-education.com/images/logo.png",
+            "sameAs": [
+              "https://www.facebook.com/spectrumeducation",
+              "https://www.instagram.com/spectrum_education",
+              "https://www.youtube.com/c/spectrumeducation"
+            ],
+            "description": "SPECTRUM Education provides expert coaching for NEET, IIT-JEE, and school academics alongside language and personality development programs since 2006.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "123 Education Street",
+              "addressLocality": "Chennai",
+              "addressRegion": "Tamil Nadu",
+              "postalCode": "600001",
+              "addressCountry": "IN"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-7200655336",
+              "contactType": "customer service"
+            },
+            "offers": {
+              "@type": "Offer",
+              "category": "Education Programs"
+            }
+          })}
+        </script>
+      </Helmet>
+      
+      {/* Scholarship Banner */}
+      <div className="scholarship-banner" style={{ cursor: 'pointer' }}
+      onClick={() => {
+        setScholarshipTab('online');
+        navigate('/course-registration');
+      }}>
+        <div className="container">
+          <div className="banner-content">
+            <img src="/images/alarm-clock-1.png" alt="Scholarship icon" className="banner-icon" />
+            <span>Limited Seats Available!  ✨</span>
+            <span className="banner-highlight">Enroll Now for FREE — New Batches Starting Soon!</span>
+          </div>
+        </div>
+      </div>
+      
+      <div className="container py-4">
+        {/* Scholarship Hero Section */}
+        <section className="scholarship-hero">
+          <div className="container">
+            <div className="row align-items-center">
+              <div className="col-lg-6">
+                <h1 className="scholarship-title text-center">Master <span className="highlight-spectrum fw-bolder">Spoken English</span> with Confidence</h1>
+                <div className="scholarship-tabs-container">
+                  <h2 className="scholarship-subtitle text-center">Speak fluently. Lead with confidence. Enroll Now!</h2>
+                  <div className="scholarship-tabs">
+                    <AnimatedButton 
+                      text="Online Courses"
+                      className={`scholarship-animated-btn ${scholarshipTab === 'online' ? 'active' : ''}`}
+                      onClick={() => handleScholarshipTabClick('online')}
+                    />
+                    <AnimatedButton 
+                      text="Offline Courses"
+                      className={`scholarship-animated-btn ${scholarshipTab === 'offline' ? 'active' : ''}`}
+                      onClick={() => handleScholarshipTabClick('offline')}
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="col-lg-6">
+                <div className="scholarship-carousel">
+                  <Carousel 
+                    activeIndex={scholarshipIndex} 
+                    onSelect={handleScholarshipSelect} 
+                    interval={2000} 
+                    indicators={false} 
+                    controls={false}
+                  >
+                    <Carousel.Item>
+                      <div className="scholarship-slide">
+                        <img 
+                          src="/images/banner-1.png" 
+                          alt="Spoken English" 
+                          className="scholarship-slide-img" 
+                        />
+                      </div>
+                    </Carousel.Item>
+                    <Carousel.Item>
+                      <div className="scholarship-slide">
+                        <img 
+                          src="/images/banner-5.png" 
+                          alt="Foundation Program" 
+                          className="scholarship-slide-img" 
+                        />
+                      </div>
+                    </Carousel.Item>
+                    <Carousel.Item>
+                      <div className="scholarship-slide">
+                        <img 
+                          src="/images/banner-3.png" 
+                          alt="Calligraphy" 
+                          className="scholarship-slide-img" 
+                        />
+                      </div>
+                    </Carousel.Item>
+                    <Carousel.Item>
+                      <div className="scholarship-slide">
+                        <img 
+                          src="/images/banner-4.png" 
+                          alt="NEET" 
+                          className="scholarship-slide-img" 
+                        />
+                      </div>
+                    </Carousel.Item>
+                    <Carousel.Item>
+                      <div className="scholarship-slide">
+                        <img 
+                          src="/images/banner-2.png" 
+                          alt="Personality Development" 
+                          className="scholarship-slide-img" 
+                        />
+                      </div>
+                    </Carousel.Item>
+                    <Carousel.Item>
+                      <div className="scholarship-slide">
+                        <img 
+                          src="/images/banner-6.png" 
+                          alt="Handwriting" 
+                          className="scholarship-slide-img" 
+                        />
+                      </div>
+                    </Carousel.Item>
+                    <Carousel.Item>
+                      <div className="scholarship-slide">
+                        <img 
+                          src="/images/banner-7.png" 
+                          alt="IIT-JEE" 
+                          className="scholarship-slide-img" 
+                        />
+                      </div>
+                    </Carousel.Item>
+                  </Carousel>
+                </div>
+                <div className="scholarship-carousel-indicators">
+                  <ul>
+                    <li 
+                      className={scholarshipIndex === 0 ? 'active' : ''} 
+                      onClick={() => setScholarshipIndex(0)}
+                    ></li>
+                    <li 
+                      className={scholarshipIndex === 1 ? 'active' : ''} 
+                      onClick={() => setScholarshipIndex(1)}
+                    ></li>
+                    <li 
+                      className={scholarshipIndex === 2 ? 'active' : ''} 
+                      onClick={() => setScholarshipIndex(2)}
+                    ></li>
+                    <li 
+                      className={scholarshipIndex === 3 ? 'active' : ''} 
+                      onClick={() => setScholarshipIndex(3)}
+                    ></li>
+                      <li 
+                        className={scholarshipIndex === 4 ? 'active' : ''} 
+                        onClick={() => setScholarshipIndex(4)}
+                      ></li>
+                      <li 
+                        className={scholarshipIndex === 5 ? 'active' : ''} 
+                        onClick={() => setScholarshipIndex(5)}
+                      ></li>
+                      <li 
+                        className={scholarshipIndex === 6 ? 'active' : ''} 
+                        onClick={() => setScholarshipIndex(6)}
+                      ></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Original Hero Section */}
+        <section className="hero">
+          <div className="container">
+            <div className="row align-items-center">
+              <div className="col-lg-6">
+                <h1>Need assistance with <span className="highlight-text">admissions</span> or <span className="highlight-text">course details</span>?</h1>
+                <p className="hero-subtitle">
+                  Explore our courses or contact our academic counselors for personalized guidance
+                </p>
+                <AnimatedButton 
+                  text="Contact Us" 
+                  href="/contact#message-form"
+                  className="contact-us-animated-btn"
+                />
+              </div>
+              <div className="col-lg-6">
+                <div className="hero-tabs">
+                  <div className="tabs-header">
+                    <button 
+                      className={`tab-btn ${activeTab === 'online' ? 'active' : ''}`}
+                      onClick={() => handleTabChange('online')}
+                    >
+                      Online Courses
+                    </button>
+                    <button 
+                      className={`tab-btn ${activeTab === 'offline' ? 'active' : ''}`}
+                      onClick={() => handleTabChange('offline')}
+                    >
+                      Offline Courses
+                    </button>
+                  </div>
+                  <div className="tabs-content">
+                    <div className={`tab-content ${activeTab === 'online' ? 'active' : ''} ${tabDirection}`}>
+                      <h3>Discover the perfect online course</h3>
+                      <div className="course-options">
+                        <div className="course-option">
+                          <h4>Spoken English</h4>
+                          <CollisionButton
+                            text="View"
+                            href="/courses/english"
+                          />
+                        </div>
+                        <div className="course-option">
+                          <h4>NEET</h4>
+                          <CollisionButton
+                            text="View"
+                            href="/courses/neet"
+                          />
+                        </div>
+                        <div className="course-option">
+                          <h4>IIT-JEE</h4>
+                          <CollisionButton
+                            text="View"
+                            href="/courses/iit-jee"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className={`tab-content ${activeTab === 'offline' ? 'active' : ''} ${tabDirection}`}>
+                      <h3>Explore our offline classroom programs</h3>
+                      <div className="course-options">
+                        <div className="course-option">
+                          <h4>Spoken English</h4>
+                          <CollisionButton
+                            text="View"
+                            href="/courses/english"
+                          />
+                        </div>
+                        <div className="course-option">
+                          <h4>NEET</h4>
+                          <CollisionButton
+                            text="View"
+                            href="/courses/neet"
+                          />
+                        </div>
+                        <div className="course-option">
+                          <h4>IIT-JEE</h4>
+                          <CollisionButton
+                            text="View"
+                            href="/courses/iit-jee"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Why SPECTRUM Section */}
+        <section className="section why-spectrum">
+          <div className="container">
+            <h2 className="section-title"><span className="normal-text">Why</span> <span className="spectrum-text">SPECTRUM</span> <span className="normal-text">Online</span></h2>
+            <div className="row">
+              <div className="col-md-3">
+                <div className="feature-card">
+                  <div className="feature-icon">
+                    <i className="fas fa-user-tie"></i>
+                  </div>
+                  <h3>Expert Faculty</h3>
+                  <p>Expert faculty, top-notch study material and teaching methods perfected over 35+ years</p>
+                </div>
+              </div>
+              <div className="col-md-3">
+                <div className="feature-card">
+                  <div className="feature-icon">
+                    <i className="fas fa-trophy"></i>
+                  </div>
+                  <h3>Proven Results</h3>
+                  <p>Stellar results delivered through Online Courses across JEE, NEET, Olympiads and 10th Board Exams</p>
+                </div>
+              </div>
+              <div className="col-md-3">
+                <div className="feature-card">
+                  <div className="feature-icon">
+                    <i className="fas fa-tools"></i>
+                  </div>
+                  <h3>Learning Tools</h3>
+                  <p>24x7 doubt resolution and customized study material to test, and improve continuously</p>
+                </div>
+              </div>
+              <div className="col-md-3">
+                <div className="feature-card">
+                  <div className="feature-icon">
+                    <i className="fas fa-users"></i>
+                  </div>
+                  <h3>Mentor Support</h3>
+                  <p>Regular mentorship sessions with faculty, guidance on exam strategy and updates to parents</p>
+                </div>
+              </div>
+            </div>
+            <div className="text-center mt-4">
+              <AnimatedButton 
+                text="Explore Online Courses" 
+                href="/courses"
+                className="explore-courses-animated-btn"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials Section */}
+        <section className="section testimonials">
+          <div className="container">
+            <h2 className="section-title"><span className="highlight-testimonials">Testimonials</span> from our students</h2>
+            
+            {/* Testimonial Carousel */}
+            <div className="testimonial-carousel">
+              <Carousel
+                key="testimonial-carousel"
+                activeIndex={testimonialIndex}
+                onSelect={handleTestimonialSelect}
+                indicators={true}
+                controls={false}
+                className="testimonial-carousel smooth-carousel"
+                pause="hover"
+                wrap={true}
+                slide={true}
+              >
+                {renderTestimonialSlides()}
+              </Carousel>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="section faq">
+          <div className="container">
+            <h2 className="section-title text-center"><span className="faq-letter">F</span><span className="faq-text">requently </span><span className="faq-letter">A</span><span className="faq-text">sked </span><span className="faq-letter">Q</span><span className="faq-text">uestions</span></h2>
+            
+            <div className="faq-container">
+              {faqItems.map((item, index) => (
+                <div 
+                  key={index} 
+                  className={`faq-item ${expandedFaq === index ? 'active' : ''}`}
+                >
+                  <div 
+                    className="faq-question" 
+                    onClick={() => handleFaqToggle(index)}
+                    aria-expanded={expandedFaq === index}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        handleFaqToggle(index);
+                        e.preventDefault();
+                      }
+                    }}
+                  >
+                    <h3>{item.question}</h3>
+                    <span className="faq-toggle">
+                      <i className={`fas ${expandedFaq === index ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
+                    </span>
+                  </div>
+                  <div 
+                    className={`faq-answer ${expandedFaq === index ? 'open' : ''}`}
+                    aria-hidden={expandedFaq !== index}
+                  >
+                    <p>{item.answer}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};
+
+export default Home;

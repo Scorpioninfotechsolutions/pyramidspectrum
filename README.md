@@ -1,46 +1,110 @@
-# Getting Started with Create React App
+# SPECTRUM Educational Website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a React-based educational website for SPECTRUM, offering JEE, NEET, and Foundation courses, test series, and study materials.
 
-## Available Scripts
+## Project Structure
 
-In the project directory, you can run:
+The project follows a standard React application structure with the following key directories:
 
-### `npm start`
+- `src/`: Source code directory
+  - `components/`: All React components
+    - `common/`: Reusable UI components
+    - `layout/`: Layout components like Header and Footer
+    - `pages/`: Page-level components
+  - `assets/`: Static assets like images and icons
+  - `App.tsx`: Main application component with routing
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Features
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- **Home Page**: Showcase of courses and educational offerings
+- **Courses**: Details about various preparation courses
+- **Test Series**: Information about different test series
+- **Results**: Showcase of student results and achievements
+- **Study Materials**: Study materials for JEE, NEET, and Foundation courses
+- **Books**: Educational books and resources
+- **About**: Information about the institution
+- **Contact**: Contact information and form
 
-### `npm test`
+## Study Materials Section
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The Study Materials section is organized as follows:
 
-### `npm run build`
+- **Main Study Materials Page**: Overview of all study materials
+- **JEE Study Materials**: 
+  - JEE Main study resources
+  - JEE Advanced study resources
+  - Subject-wise materials (Physics, Chemistry, Mathematics)
+- **NEET Study Materials**: Medical entrance exam resources
+- **Foundation Study Materials**: Resources for classes 6-10
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Technology Stack
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **Framework**: React with TypeScript
+- **Routing**: React Router
+- **Styling**: CSS with Bootstrap for responsiveness
+- **Icons**: Font Awesome
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Development
 
-### `npm run eject`
+To start the development server:
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+npm install
+npm start
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Building for Production
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+To create a production build:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm run build
+```
 
-## Learn More
+## Project Status
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+This project is currently under development. Future updates will include:
+- User authentication system
+- Online test platform
+- Student dashboard
+- Payment integration for course purchases
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Components
+
+### CollisionButton
+
+A reusable button component with a collision animation effect.
+
+#### Usage
+
+```jsx
+import CollisionButton from './components/common/CollisionButton';
+
+// Basic usage
+<CollisionButton text="Collision" />
+
+// With click handler
+<CollisionButton 
+  text="Click Me" 
+  onClick={() => console.log('Button clicked!')} 
+/>
+
+// With custom href
+<CollisionButton text="Go to Home" href="/" />
+
+// With custom class
+<CollisionButton 
+  text="Custom Style" 
+  className="my-custom-class" 
+/>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| text | string | required | The text to display on the button |
+| href | string | '#' | The URL to navigate to when clicked |
+| onClick | function | undefined | Click handler function |
+| className | string | '' | Additional CSS classes to add to the button |
+| color | string | undefined | Custom color for the button (CSS color value) |
