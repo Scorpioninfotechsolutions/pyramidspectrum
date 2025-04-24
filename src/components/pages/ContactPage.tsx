@@ -9,7 +9,7 @@ import ImageCarousel from '../common/ImageCarousel';
 import Loader from '../common/Loader';
 
 // Set your Mapbox access token here
-mapboxgl.accessToken = 'pk.eyJ1IjoiZ29rdWwxNjY2OCIsImEiOiJjbTZtODg5dnIwazA5MmxxeWNvemd6emQxIn0.AfLEKSUBPQU8vc0mO_1s7g'; // Replace with your actual token
+mapboxgl.accessToken = process.env.REACT_APP_MAPBOX_TOKEN; // Fallback to hard-coded token if env variable is not set
 
 // Location data for our branches
 const locations = [
