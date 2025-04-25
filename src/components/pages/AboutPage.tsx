@@ -1,12 +1,21 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import './StudyMaterialsPage.css'; // Reusing existing styles
 import './AboutPage.css'; // New CSS file for About page specific styles
 import Breadcrumbs from '../common/Breadcrumbs';
 import AnimatedButton from '../common/AnimatedButton';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 const AboutPage: React.FC = () => {
   return (
     <div className="about-page">
+      <Helmet>
+        <title>About SPECTRUM Education | Our Story & Mission</title>
+        <meta name="description" content="Learn about SPECTRUM Education, part of Pyramid Academy. Established in 2006, we've trained over 10,000 students in academic and communication skills." />
+        <meta name="keywords" content="SPECTRUM education, Pyramid Academy, about us, educational institute, coaching center vellore, english classes vellore" />
+        <link rel="canonical" href={getCanonicalUrl("/about")} />
+      </Helmet>
+      
       <div className="container py-4">
         <Breadcrumbs 
           customPaths={[
@@ -41,7 +50,7 @@ const AboutPage: React.FC = () => {
             </div>
             <div className="col-lg-6 col-md-12">
               <div className="image-container">
-                <img src="/images/story-2.png" alt="Spectrum by Pyramid Academy Campus" className="img-fluid rounded" />
+                <img src="/images/story.webp" alt="Spectrum by Pyramid Academy Campus" className="img-fluid rounded" />
               </div>
             </div>
           </div>
@@ -51,7 +60,7 @@ const AboutPage: React.FC = () => {
           <div className="row align-items-center">
             <div className="col-lg-6 col-md-12">
               <div className="image-container">
-                <img src="/images/vision.png" alt="Spectrum Vision" className="img-fluid rounded" />
+                <img src="/images/vision.webp" alt="Spectrum Vision" className="img-fluid rounded" />
               </div>
             </div>
             <div className="col-lg-6 col-md-12 mb-4 mb-lg-0">

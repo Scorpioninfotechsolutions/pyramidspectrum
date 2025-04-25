@@ -241,7 +241,7 @@ html body .test-series-page .btn-outline-primary:hover {
 .feature-item:hover {
   transform: translateY(-5px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  background-image: url('../../../public/images/vector.png');
+  background-image: url('../../../public/images/vector.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -289,7 +289,7 @@ html body .test-series-page .feature-item p {
 .level-box:hover {
   transform: translateY(-5px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  /* background-image: url('../../../public/images/vector.png'); */
+  /* background-image: url('../../../public/images/vector.webp'); */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

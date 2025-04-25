@@ -163,25 +163,25 @@ const Header: React.FC = () => {
                       <li className={`submenu-item ${activeSubmenuItems['spoken-english-courses'] ? 'active' : ''}`}
                           onClick={(e) => { e.stopPropagation(); handleSubItemToggle('spoken-english-courses'); }}>
                         <Link to="/courses/english" onClick={(e) => isMobile ? e.preventDefault() : null}>
-                          Spoken English <i className="fas fa-chevron-right"></i>
+                          <span className="fixed-width-container">Spoken English</span> <i className="fas fa-chevron-right"></i>
                         </Link>
                         <div className={`submenu-dropdown ${activeSubmenuItems['spoken-english-courses'] ? 'active' : ''}`}>
                           <ul>
-                            <li><Link to="/courses/english/basic" onClick={handleMobileLinkClick}>Basic English</Link></li>
-                            <li><Link to="/courses/english/advanced" onClick={handleMobileLinkClick}>Advanced English</Link></li>
-                            <li><Link to="/courses/english/practical" onClick={handleMobileLinkClick}>Practical English</Link></li>
+                            <li><Link to="/courses/english/basic" onClick={handleMobileLinkClick}><span className="fixed-width-container">Basic English</span></Link></li>
+                            <li><Link to="/courses/english/advanced" onClick={handleMobileLinkClick}><span className="fixed-width-container">Advanced English</span></Link></li>
+                            <li><Link to="/courses/english/practical" onClick={handleMobileLinkClick}><span className="fixed-width-container">Practical English</span></Link></li>
                           </ul>
                         </div>
                       </li>
                       <li className={`submenu-item ${activeSubmenuItems['neet-courses'] ? 'active' : ''}`} 
                           onClick={(e) => { e.stopPropagation(); handleSubItemToggle('neet-courses'); }}>
                         <Link to="/courses/neet" onClick={handleMobileLinkClick}>
-                          NEET
+                          <span className="fixed-width-container">NEET</span>
                         </Link>  
                       </li>
                       <li className="submenu-item">
                         <Link to="/courses/iit-jee" onClick={handleMobileLinkClick}>
-                          IIT-JEE
+                          <span className="fixed-width-container">IIT-JEE</span>
                         </Link>
                       </li>
                     </ul>
@@ -211,9 +211,11 @@ const Header: React.FC = () => {
               <div className="header-actions mobile-header-actions">
                 <Link to="/course-registration" className="btn-callback" title="Register" aria-label="Register" onClick={handleMobileLinkClick}>
                   <img src="/form-6.png" alt="Register" style={{ width: "16px", height: "16px" }} />
+                  <span>Register</span>
                 </Link>
                 <Link to="/contact" className="btn-callback" title="Request a call back" aria-label="Request a call back" onClick={handleMobileLinkClick}>
                   <i className="fas fa-phone"></i>
+                  <span>Contact</span>
                 </Link>
                 <Link to="/login" className="btn-login" onClick={handleMobileLinkClick}>Login</Link>
               </div>

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import './ContactPage.css';
@@ -7,6 +8,7 @@ import AnimatedButton from '../common/AnimatedButton';
 import CollisionButton from '../common/CollisionButton';
 import ImageCarousel from '../common/ImageCarousel';
 import Loader from '../common/Loader';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 // Set your Mapbox access token here
 mapboxgl.accessToken = process.env.REACT_APP_MAPBOX_TOKEN; // Fallback to hard-coded token if env variable is not set
@@ -191,6 +193,13 @@ const ContactPage: React.FC = () => {
 
   return (
     <div className="contact-page">
+      <Helmet>
+        <title>Contact SPECTRUM Education | Reach Out to Our Team</title>
+        <meta name="description" content="Get in touch with SPECTRUM Education. Visit our centers in Vellore and Katpadi, call us at 72006 55336, or fill our contact form for more information about our programs." />
+        <meta name="keywords" content="contact SPECTRUM, SPECTRUM education contact, coaching center vellore, contact form, address, location" />
+        <link rel="canonical" href={getCanonicalUrl("/contact")} />
+      </Helmet>
+      
       <div className="container">
         <Breadcrumbs 
           items={[
@@ -209,15 +218,15 @@ const ContactPage: React.FC = () => {
             <ImageCarousel 
               slides={[
                 {
-                  src: "/gallery-1.png",
+                  src: "/gallery-1.webp",
                   alt: "Vellore Branch"
                 },
                 {
-                  src: "/gallery-2.jpg",
+                  src: "/gallery-2.webp",
                   alt: "Katpadi Branch"
                 },
                 {
-                  src: "/gallery-3.jpg",
+                  src: "/gallery-3.webp",
                   alt: "Our Facilities"
                 },
                 {
@@ -225,7 +234,7 @@ const ContactPage: React.FC = () => {
                   alt: "Our Facilities"
                 },
                 {
-                  src: "/gallery-5.jpg",
+                  src: "/gallery-5.webp",
                   alt: "Our Facilities"
                 }
               ]}

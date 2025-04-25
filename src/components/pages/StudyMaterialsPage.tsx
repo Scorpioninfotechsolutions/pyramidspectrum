@@ -1,14 +1,23 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import './StudyMaterialsPage.css';
 import Breadcrumbs from '../common/Breadcrumbs';
 import AnimatedButton from '../common/AnimatedButton';
 import CollisionButton from '../common/CollisionButton';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 // Sub-components
 const StudyMaterialsHome = () => {
   return (
     <div className="study-materials-home">
+      <Helmet>
+        <title>Study Materials | Academic & Exam Resources | SPECTRUM Education</title>
+        <meta name="description" content="Access high-quality study materials from SPECTRUM Education for NEET, IIT-JEE, and board exams. Comprehensive resources for all subjects and language development." />
+        <meta name="keywords" content="study materials, academic resources, exam preparation, learning packages, NEET resources, JEE materials" />
+        <link rel="canonical" href={getCanonicalUrl("/study-materials")} />
+      </Helmet>
+      
       <div className="container">
         <Breadcrumbs 
           customPaths={[
@@ -138,7 +147,7 @@ const StudyMaterialsHome = () => {
             <div className="col-md-6">
               <div className="course-card">
                 <div className="course-img">
-                  <img src="/images/handwriting-materials.png" alt="Handwriting Materials" />
+                  <img src="/images/handwriting-materials.webp" alt="Handwriting Materials" />
                 </div>
                 <div className="course-content">
                   <h3>Handwriting Practice Sheets</h3>
@@ -158,7 +167,7 @@ const StudyMaterialsHome = () => {
             <div className="col-md-6">
               <div className="course-card">
                 <div className="course-img">
-                  <img src="/images/calligraphy-resources.png" alt="Calligraphy Materials" />
+                  <img src="/images/calligraphy-resources.webp" alt="Calligraphy Materials" />
                 </div>
                 <div className="course-content">
                   <h3>Calligraphy Resources</h3>

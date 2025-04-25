@@ -6,6 +6,7 @@ import { Carousel } from 'react-bootstrap';
 import AnimatedButton from '../common/AnimatedButton';
 import CollisionButton from '../common/CollisionButton';
 import { useNavigate } from 'react-router-dom';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 // Import testimonials data
 import { testimonials } from '../../data/testimonials';
@@ -285,7 +286,7 @@ const Home: React.FC = () => {
         <title>SPECTRUM Education - Excellence in Academic & Skill Development Since 2006</title>
         <meta name="description" content="SPECTRUM Education provides expert coaching for NEET, IIT-JEE, Olympiads with expert faculty. Also offering Spoken English, Handwriting, Calligraphy, and Personality Development courses." />
         <meta name="keywords" content="NEET coaching, IIT-JEE preparation, Spoken English courses, handwriting classes, calligraphy, personality development, online education, SPECTRUM education" />
-        <link rel="canonical" href="/" />
+        <link rel="canonical" href={getCanonicalUrl("/")} />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -370,7 +371,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-1.png" 
+                          src="/images/banner-1.webp" 
                           alt="Spoken English" 
                           className="scholarship-slide-img" 
                         />
@@ -379,7 +380,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-5.png" 
+                          src="/images/banner-5.webp" 
                           alt="Foundation Program" 
                           className="scholarship-slide-img" 
                         />
@@ -388,7 +389,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-3.png" 
+                          src="/images/banner-3.webp" 
                           alt="Calligraphy" 
                           className="scholarship-slide-img" 
                         />
@@ -397,7 +398,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-4.png" 
+                          src="/images/banner-4.webp" 
                           alt="NEET" 
                           className="scholarship-slide-img" 
                         />
@@ -406,7 +407,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-2.png" 
+                          src="/images/banner-2.webp" 
                           alt="Personality Development" 
                           className="scholarship-slide-img" 
                         />
@@ -415,7 +416,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-6.png" 
+                          src="/images/banner-6.webp" 
                           alt="Handwriting" 
                           className="scholarship-slide-img" 
                         />
@@ -424,7 +425,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-7.png" 
+                          src="/images/banner-7.webp" 
                           alt="IIT-JEE" 
                           className="scholarship-slide-img" 
                         />

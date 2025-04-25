@@ -136,7 +136,7 @@ html body .about-page .page-header p {
   transform: translateY(-5px);
   box-shadow: 0 5px 15px rgba(92, 107, 192, 0.2);
   border-top: 5px solid #2a50a2;
-  background-image: url('../../../public/images/vector.png');
+  background-image: url('../../../public/images/vector.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -173,7 +173,7 @@ html body .about-page .page-header p {
   transform: translateY(-5px);
   box-shadow: 0 5px 15px rgba(92, 107, 192, 0.2);
   border-top: 5px solid #2a50a2;
-  background-image: url('../../../public/images/vector.png');
+  background-image: url('../../../public/images/vector.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

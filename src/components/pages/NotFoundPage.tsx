@@ -1,8 +1,10 @@
 import React, { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import './NotFoundPage.css';
 import Breadcrumbs from '../common/Breadcrumbs';
 import AnimatedButton from '../common/AnimatedButton';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 const NotFoundPage: React.FC = () => {
   const location = useLocation();
@@ -13,6 +15,13 @@ const NotFoundPage: React.FC = () => {
   
   return (
     <div className="not-found-page">
+      <Helmet>
+        <title>Page Not Found | 404 Error | SPECTRUM Education</title>
+        <meta name="description" content="The page you're looking for doesn't exist or has been moved. Please navigate to our homepage or use the suggested links." />
+        <meta name="robots" content="noindex, follow" />
+        <link rel="canonical" href={getCanonicalUrl("/404")} />
+      </Helmet>
+      
       <div className="container">
         <Breadcrumbs 
           items={[

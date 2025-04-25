@@ -6,6 +6,7 @@ import Breadcrumbs from '../common/Breadcrumbs';
 import AnimatedButton from '../common/AnimatedButton';
 import CollisionButton from '../common/CollisionButton';
 import { initializeAccordions } from '../../utils/bootstrapHelpers';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 // Sub-components
 const CourseHome = () => {
@@ -15,7 +16,7 @@ const CourseHome = () => {
         <title>Academic & Skill Development Courses | SPECTRUM Education</title>
         <meta name="description" content="Discover SPECTRUM's comprehensive academic programs, spoken English courses, handwriting classes, calligraphy training, and personality development courses. Excellence in education since 2006." />
         <meta name="keywords" content="academic programs, spoken English, handwriting classes, calligraphy, personality development, SPECTRUM education" />
-        <link rel="canonical" href="/courses" />
+        <link rel="canonical" href={getCanonicalUrl("/courses")} />
       </Helmet>
       <main className="container">
         <Breadcrumbs 
@@ -154,7 +155,7 @@ const CourseHome = () => {
             <div className="col-md-6">
               <div className="course-card">
                 <div className="course-img">
-                  <img src="/images/handwriting.png" alt="SPECTRUM's Handwriting Improvement Classes in Multiple Languages" />
+                  <img src="/images/handwriting.webp" alt="SPECTRUM's Handwriting Improvement Classes in Multiple Languages" />
                 </div>
                 <div className="course-content">
                   <h3>Handwriting Classes</h3>
@@ -174,7 +175,7 @@ const CourseHome = () => {
             <div className="col-md-6">
               <div className="course-card">
                 <div className="course-img">
-                  <img src="/images/calligraphy.png" alt="SPECTRUM's Professional Calligraphy Training for All Levels" />
+                  <img src="/images/calligraphy.webp" alt="SPECTRUM's Professional Calligraphy Training for All Levels" />
                 </div>
                 <div className="course-content">
                   <h3>Calligraphy Classes</h3>
@@ -311,7 +312,7 @@ const NEETCoursePage = () => {
         <title>NEET Preparation Courses | SPECTRUM Education</title>
         <meta name="description" content="Join SPECTRUM's comprehensive NEET coaching program with expert faculty, regular tests, and proven results. Our students consistently achieve top ranks in medical entrance exams." />
         <meta name="keywords" content="NEET preparation, NEET coaching, medical entrance exam, NEET online coaching, SPECTRUM education" />
-        <link rel="canonical" href="/courses/neet" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/neet")} />
       </Helmet>
       <main className="container">
         <Breadcrumbs 
@@ -362,7 +363,7 @@ const NEETCoursePage = () => {
             <div className="col-lg-6 col-md-12">
               <div className="online-coaching-image">
                 <img 
-                  src="/images/online-NEET.png" 
+                  src="/images/online-NEET.webp" 
                   alt="SPECTRUM's Expert NEET Online Coaching Program with Proven Results" 
                   className="img-fluid"
                 />
@@ -540,7 +541,7 @@ const JEECoursePage = () => {
         <title>IIT-JEE Preparation Courses | SPECTRUM Education</title>
         <meta name="description" content="Prepare for IIT-JEE with SPECTRUM's expert coaching programs. Our structured approach focuses on conceptual clarity and proven strategies that have helped students secure top ranks in JEE Main and Advanced." />
         <meta name="keywords" content="IIT-JEE preparation, JEE coaching, engineering entrance exam, JEE Main, JEE Advanced, SPECTRUM education" />
-        <link rel="canonical" href="/courses/iit-jee" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/iit-jee")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -591,7 +592,7 @@ const JEECoursePage = () => {
             <div className="col-lg-6 col-md-12">
               <div className="online-coaching-image">
                 <img 
-                  src="/images/online-IIT.png" 
+                  src="/images/online-IIT.webp" 
                   alt="SPECTRUM's IIT-JEE Online Coaching with Strategic Preparation Methods" 
                   className="img-fluid"
                 />
@@ -794,7 +795,7 @@ const EnglishCoursePage = () => {
         <title>Spoken English Courses | SPECTRUM Education</title>
         <meta name="description" content="Enhance your communication skills with SPECTRUM's proven Spoken English courses. We offer Basic, Advanced, and Practical English programs designed for learners at all levels." />
         <meta name="keywords" content="spoken English, English courses, communication skills, language learning, English programs, SPECTRUM education" />
-        <link rel="canonical" href="/courses/english" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/english")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -986,7 +987,7 @@ const BasicEnglishPage = () => {
         <title>Basic English Course | SPECTRUM Education</title>
         <meta name="description" content="Build a strong foundation in English grammar, vocabulary, and simple conversation skills with SPECTRUM's Basic English course. Perfect for beginners looking to start their English learning journey." />
         <meta name="keywords" content="basic English, beginner English course, English grammar, vocabulary building, English for beginners, SPECTRUM education" />
-        <link rel="canonical" href="/courses/english/basic" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/english/basic")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -1055,7 +1056,7 @@ const BasicEnglishPage = () => {
             <div className="col-lg-5 col-md-12">
               <div className="course-image">
                 <img 
-                  src="/images/basic.png" 
+                  src="/images/basic.webp" 
                   alt="SPECTRUM's Basic English Course for Beginners" 
                   className="img-fluid rounded shadow"
                   onError={(e) => {
@@ -1171,8 +1172,8 @@ const AdvancedEnglishPage = () => {
       <Helmet>
         <title>Advanced English Course | SPECTRUM Education</title>
         <meta name="description" content="Take your English to the next level with SPECTRUM's Advanced English course. Focus on complex grammar, extensive vocabulary, and sophisticated communication skills for professional settings." />
-        <meta name="keywords" content="advanced English, fluent English, professional English, complex grammar, extensive vocabulary, SPECTRUM education" />
-        <link rel="canonical" href="/courses/english/advanced" />
+        <meta name="keywords" content="advanced English course, fluent English speaking, English mastery, professional English, English proficiency" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/english/advanced")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -1241,7 +1242,7 @@ const AdvancedEnglishPage = () => {
             <div className="col-lg-5 col-md-12">
               <div className="course-image">
                 <img 
-                  src="/images/advanced.png" 
+                  src="/images/advanced.webp" 
                   alt="SPECTRUM's Advanced English Course for Professional Communication" 
                   className="img-fluid rounded shadow"
                   onError={(e) => {
@@ -1356,9 +1357,9 @@ const PracticalEnglishPage = () => {
     <div className="practical-english">
       <Helmet>
         <title>Practical English Course | SPECTRUM Education</title>
-        <meta name="description" content="Gain confidence in real-world English usage with SPECTRUM's Practical English course. Master group discussions, presentations, interviews, and professional communication through interactive practice." />
-        <meta name="keywords" content="practical English, business English, presentation skills, interview English, professional communication, SPECTRUM education" />
-        <link rel="canonical" href="/courses/english/practical" />
+        <meta name="description" content="Apply your English skills in real-world scenarios. Gain confidence through debates, group discussions, presentations, and interactive sessions with our Practical English program." />
+        <meta name="keywords" content="practical English course, English speaking practice, conversation skills, public speaking, English confidence" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/english/practical")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -1427,7 +1428,7 @@ const PracticalEnglishPage = () => {
             <div className="col-lg-5 col-md-12">
               <div className="course-image">
                 <img 
-                  src="/images/practical.png" 
+                  src="/images/practical.webp" 
                   alt="SPECTRUM's Practical English Course for Real-World Applications" 
                   className="img-fluid rounded shadow"
                   onError={(e) => {
@@ -1537,9 +1538,9 @@ const HandwritingPage = () => {
     <div className="handwriting-course">
       <Helmet>
         <title>Handwriting Classes | SPECTRUM Education</title>
-        <meta name="description" content="Improve your handwriting skills with SPECTRUM's specialized Handwriting courses. Focus on neatness, speed, and proper letter formation in Hindi, English, and Tamil scripts." />
-        <meta name="keywords" content="handwriting classes, handwriting improvement, cursive writing, neat handwriting, SPECTRUM education" />
-        <link rel="canonical" href="/courses/handwriting" />
+        <meta name="description" content="Transform your handwriting with our specialized handwriting improvement programs. Learn proper techniques, improve neatness, and develop an elegant writing style." />
+        <meta name="keywords" content="handwriting classes, handwriting improvement, neat handwriting, cursive writing, handwriting techniques" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/handwriting")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -1564,9 +1565,9 @@ const CalligraphyPage = () => {
     <div className="calligraphy-course">
       <Helmet>
         <title>Calligraphy Classes | SPECTRUM Education</title>
-        <meta name="description" content="Master the art of beautiful writing with SPECTRUM's Calligraphy classes. Learn strokes, ink control, and layout design from beginner to professional levels." />
-        <meta name="keywords" content="calligraphy classes, artistic writing, pen calligraphy, brush lettering, SPECTRUM education" />
-        <link rel="canonical" href="/courses/calligraphy" />
+        <meta name="description" content="Master the art of beautiful writing with our calligraphy courses. Learn various styles, tool handling, and artistic techniques from experienced calligraphy instructors." />
+        <meta name="keywords" content="calligraphy courses, artistic writing, calligraphy tools, decorative lettering, calligraphy art" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/calligraphy")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -1590,10 +1591,10 @@ const PersonalityDevelopmentPage = () => {
   return (
     <div className="personality-development-course">
       <Helmet>
-        <title>Personality Development Courses | SPECTRUM Education</title>
-        <meta name="description" content="Enhance your personal and professional presence with SPECTRUM's Personality Development courses. Build communication skills, confidence, and presentation techniques." />
-        <meta name="keywords" content="personality development, communication skills, public speaking, interview preparation, confidence building, SPECTRUM education" />
-        <link rel="canonical" href="/courses/personality" />
+        <title>Personality Development Course | SPECTRUM Education</title>
+        <meta name="description" content="Comprehensive personality development program focusing on communication skills, body language, public speaking, and overall confidence building for personal and professional growth." />
+        <meta name="keywords" content="personality development course, communication skills, confidence building, public speaking, soft skills" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/personality")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 

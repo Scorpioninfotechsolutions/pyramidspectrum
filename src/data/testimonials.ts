@@ -12,14 +12,14 @@ export const testimonials: TestimonialData[] = [
     name: "Ananya",
     text: "The Spoken English course at SPECTRUM gave me the confidence to express myself fluently. I now feel more prepared for interviews and presentations.",
     credential: "Completed Spoken English – Level 2 (2024)",
-    image: "/images/user-1.png"
+    image: "/images/user-1.webp"
   },
   {
     id: 2,
     name: "Siddharth Venkatesh",
     text: "Joining the Foundation Program was a game-changer for my academic basics. The conceptual clarity and regular tests helped build a strong base in science and math.",
     credential: "Foundation Program (Class 9), 2024 Batch",
-    image: "/images/user-2.png"
+    image: "/images/user-2.webp"
   },
   {
     id: 3,
@@ -33,14 +33,14 @@ export const testimonials: TestimonialData[] = [
     name: "Ajay Krishna",
     text: "I joined the Handwriting Program to improve my speed and neatness. In just a few weeks, I saw a big difference in both – especially during exams.",
     credential: "Handwriting Program – 6 Weeks Completion",
-    image: "/images/user-7.png"
+    image: "/images/user-7.webp"
   },
   {
     id: 5,
     name: "Divya",
     text: "The Personality Development course helped me speak confidently, improve body language, and face group discussions without hesitation.",
     credential: "Personality Development – Batch 2024, Certified",
-    image: "/images/user-5.png"
+    image: "/images/user-5.webp"
   },
   {
     id: 6,
@@ -61,7 +61,7 @@ export const testimonials: TestimonialData[] = [
     name: "Naveen Raj",
     text: "The live sessions, vocabulary practice, and regular speaking exercises really helped me improve my fluency. I now speak more naturally and confidently.",
     credential: "Spoken English – Intermediate Batch, March 2024",
-    image: "/images/user-8.png"
+    image: "/images/user-8.webp"
   },
   {
     id: 9,

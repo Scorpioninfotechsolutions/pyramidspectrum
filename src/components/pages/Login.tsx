@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import './Login.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 const Login: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'student' | 'admin'>('student');
@@ -25,6 +27,13 @@ const Login: React.FC = () => {
 
   return (
     <div className="login-page">
+      <Helmet>
+        <title>Login | Student & Admin Portal | SPECTRUM Education</title>
+        <meta name="description" content="Access the SPECTRUM Education portal for students and administrators. Sign in to your account to view course materials, results, and more." />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href={getCanonicalUrl("/login")} />
+      </Helmet>
+      
       <div className="login-container">
         <h1 className="login-title">Welcome back</h1>
         <h2 className="login-subtitle">Sign in to your account</h2>

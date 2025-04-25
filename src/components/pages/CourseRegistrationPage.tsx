@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import './CourseRegistrationPage.css';
 import Breadcrumbs from '../common/Breadcrumbs';
 import Loader from '../common/Loader';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 const CourseRegistrationPage: React.FC = () => {
   const [iframeLoaded, setIframeLoaded] = useState(false);
@@ -22,6 +24,13 @@ const CourseRegistrationPage: React.FC = () => {
 
   return (
     <div className="course-registration-page">
+      <Helmet>
+        <title>Course Registration | Enroll in SPECTRUM Courses</title>
+        <meta name="description" content="Register for SPECTRUM Education's courses. Fill out our simple form to enroll in NEET, IIT-JEE, Spoken English, and other programs." />
+        <meta name="keywords" content="course registration, enroll, SPECTRUM courses, admission form, course enrollment" />
+        <link rel="canonical" href={getCanonicalUrl("/course-registration")} />
+      </Helmet>
+      
       <div className="container">
         <Breadcrumbs 
           items={[

@@ -1,14 +1,23 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Routes, Route } from 'react-router-dom';
 import './TestSeriesPage.css';
 import Breadcrumbs from '../common/Breadcrumbs';
 import AnimatedButton from '../common/AnimatedButton';
 import CollisionButton from '../common/CollisionButton';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 // Sub-components
 const TestSeriesHome = () => {
   return (
     <div className="test-series-home">
+      <Helmet>
+        <title>Test Series | NEET, IIT-JEE & Board Exams | SPECTRUM Education</title>
+        <meta name="description" content="Prepare effectively with SPECTRUM's comprehensive test series for NEET, IIT-JEE and Board exams. Regular assessments, performance tracking, and detailed feedback." />
+        <meta name="keywords" content="test series, NEET test series, IIT-JEE practice tests, board exam preparation, mock tests, exam practice" />
+        <link rel="canonical" href={getCanonicalUrl("/test-series")} />
+      </Helmet>
+      
       <div className="container">
         <Breadcrumbs 
           customPaths={[
@@ -116,7 +125,7 @@ const TestSeriesHome = () => {
         <div className="section concept-clarity">
           <div className="row align-items-center g-4">
             <div className="col-md-6">
-              <img src="/images/test.png" alt="Test Series Environment" className="img-fluid rounded" />
+              <img src="/images/test.webp" alt="Test Series Environment" className="img-fluid rounded" />
             </div>
             <div className="col-md-6">
               <div className="clarity-content">

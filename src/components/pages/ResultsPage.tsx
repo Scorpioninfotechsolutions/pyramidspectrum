@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Routes, Route } from 'react-router-dom';
 import './ResultsPage.css';
 import '../common/CarouselControls.css';
@@ -6,6 +7,7 @@ import Breadcrumbs from '../common/Breadcrumbs';
 import { Carousel } from 'react-bootstrap';
 import AnimatedButton from '../common/AnimatedButton';
 import CollisionButton from '../common/CollisionButton';
+import { getCanonicalUrl } from '../../utils/seoUtils';
 
 // Success stories data
 const successStories = [
@@ -424,6 +426,13 @@ const ResultsHome = () => {
 
   return (
     <div className="results-home">
+      <Helmet>
+        <title>Success Stories & Results | SPECTRUM Education</title>
+        <meta name="description" content="Explore the success stories and achievements of SPECTRUM Education students in NEET, IIT-JEE, Spoken English and other courses. See how our students excel." />
+        <meta name="keywords" content="success stories, student achievements, NEET results, JEE toppers, spoken English success, academic excellence" />
+        <link rel="canonical" href={getCanonicalUrl("/results")} />
+      </Helmet>
+      
       <div className="container">
         <Breadcrumbs 
           customPaths={[
