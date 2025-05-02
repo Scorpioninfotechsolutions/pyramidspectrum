@@ -122,6 +122,11 @@ html body .home-page p {
   transition: all 0.3s ease;
 }
 
+.scholarship-animated-btn-online:hover {
+  background-color: #1a3b8f !important; 
+  border-color: #1a3b8f !important;
+}
+
 .scholarship-animated-btn.button:hover {
   background-color: #1a3b8f;
   border-color: #1a3b8f;

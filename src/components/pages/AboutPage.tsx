@@ -26,7 +26,7 @@ const AboutPage: React.FC = () => {
         <div className="page-header">
           <h1>About Spectrum</h1>
           <p className="text-muted mb-0">
-            <b>Spectrum</b> is the academic wing of <b  style={{ color: '#2a50a2' }}>Pyramid Academy</b>, offering focused coaching for NEET, IIT-JEE, and Board exams.
+            <b style={{ color: '#2a50a2' }}>Spectrum</b> is the academic wing of <b  style={{ color: '#f8931f' }}>Pyramid Academy</b>, offering focused coaching for NEET, IIT-JEE, and Board exams.
           </p>
         </div>
         
@@ -37,7 +37,7 @@ const AboutPage: React.FC = () => {
                 <span style={{ color: '#000' }}>Our</span> <span>Story</span>
               </h2>
               <p className="text-justify">
-                Spectrum by <b  style={{ color: '#2a50a2' }}>Pyramid Academy</b> was established in 2006 and has become a premier training institute 
+                <b style={{ color: '#2a50a2' }}>Spectrum</b> by <b  style={{ color: '#2a50a2' }}>Pyramid Academy</b> was established in 2006 and has become a premier training institute 
                 in Vellore and Katpadi. With over <strong>12+ years of experience</strong> and having trained more than
                 {' '}<strong>10,000+ students</strong>, we specialize in offering programs that foster communication, 
                 academic achievement, and self-confidence.

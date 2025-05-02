@@ -127,11 +127,18 @@ const Header: React.FC = () => {
           <div className="logo">
             <Link to="/">
               <img 
+                src="/images/pyramid-logo.png" 
+                alt="SPECTRUM Academy" 
+                height="60" 
+              />
+              <div className="logo-divider"></div>
+              <img 
                 src="/images/logo-transparent.png" 
                 alt="SPECTRUM Academy" 
                 height="60" 
               />
               <div className="logo-text-container">
+                {/* <span className="logo-text letter-spacing-pyramid">PYRAMID</span> */}
                 <span className="logo-text">SPECTRUM</span>
                 <span className="logo-subtitle">by Pyramid Academy</span>
                 <span className="logo-year">( since 2006 )</span>

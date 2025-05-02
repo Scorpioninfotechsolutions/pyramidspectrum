@@ -348,7 +348,7 @@ const Home: React.FC = () => {
                   <div className="scholarship-tabs">
                     <AnimatedButton 
                       text="Online Courses"
-                      className={`scholarship-animated-btn ${scholarshipTab === 'online' ? 'active' : ''}`}
+                      className={`scholarship-animated-btn scholarship-animated-btn-online ${scholarshipTab === 'online' ? 'active' : ''}`}
                       onClick={() => handleScholarshipTabClick('online')}
                     />
                     <AnimatedButton 

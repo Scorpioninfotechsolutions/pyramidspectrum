@@ -456,7 +456,7 @@ const NEETCoursePage = () => {
         </section>
         
         {/* Comprehensive NEET courses section */}
-        <section className="section comprehensive-neet-courses">
+        {/* <section className="section comprehensive-neet-courses">
           <h2>Comprehensive NEET Preparation</h2>
           <div className="row g-4 mt-3">
             <div className="col-lg-6 col-md-6 col-sm-12">
@@ -527,7 +527,7 @@ const NEETCoursePage = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
       </main>
     </div>
   );
