@@ -22,6 +22,9 @@ const Home: React.FC = () => {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0); // First FAQ is expanded by default
   const [faqAnimating, setFaqAnimating] = useState(false); // Track animation state
 
+  // Add state to track course card visibility
+  const [initialCardsSet, setInitialCardsSet] = useState(false);
+
   const handleTestimonialSelect = (selectedIndex: number) => {
     setTestimonialIndex(selectedIndex);
   };
@@ -114,6 +117,66 @@ const Home: React.FC = () => {
       window.removeEventListener('resize', normalizeCardHeights);
     };
   }, [testimonialIndex]);
+
+  // Add a new useEffect for handling initial course card visibility
+  useEffect(() => {
+    if (!initialCardsSet) {
+      const isSmall = window.innerWidth < 768;
+      
+      // Set visibility for online cards
+      const onlineItems = document.querySelectorAll('[data-tab="online"].course-option');
+      onlineItems.forEach((item, idx) => {
+        const element = item as HTMLElement;
+        if ((isSmall && idx >= 1) || (!isSmall && idx >= 2)) {
+          element.classList.add('d-none');
+        } else {
+          element.classList.remove('d-none');
+        }
+      });
+      
+      // Set visibility for offline cards
+      const offlineItems = document.querySelectorAll('[data-tab="offline"].course-option');
+      offlineItems.forEach((item, idx) => {
+        const element = item as HTMLElement;
+        if ((isSmall && idx >= 1) || (!isSmall && idx >= 2)) {
+          element.classList.add('d-none');
+        } else {
+          element.classList.remove('d-none');
+        }
+      });
+      
+      setInitialCardsSet(true);
+    }
+    
+    // Also handle resize to ensure correct card visibility
+    const handleResize = () => {
+      const isSmall = window.innerWidth < 768;
+      
+      // Adjust visibility for both tabs based on screen size
+      ['online', 'offline'].forEach(tab => {
+        const items = document.querySelectorAll(`[data-tab="${tab}"].course-option`);
+        const visibleItems = Array.from(items).filter(item => !item.classList.contains('d-none'));
+        
+        if (visibleItems.length > 0) {
+          const firstVisibleIdx = parseInt(visibleItems[0].getAttribute('data-course-index') || '0');
+          
+          items.forEach((item, idx) => {
+            const element = item as HTMLElement;
+            if (isSmall) {
+              // Show only 1 card on small screens
+              element.classList.toggle('d-none', idx !== firstVisibleIdx);
+            } else {
+              // Show 2 cards on larger screens
+              element.classList.toggle('d-none', idx < firstVisibleIdx || idx > firstVisibleIdx + 1);
+            }
+          });
+        }
+      });
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [initialCardsSet]);
 
   // Add auto-scroll effect for testimonials
   useEffect(() => {
@@ -342,9 +405,13 @@ const Home: React.FC = () => {
           <div className="container">
             <div className="row align-items-center">
               <div className="col-lg-6">
-                <h1 className="scholarship-title text-center">Master <span className="highlight-spectrum fw-bolder">Spoken English</span> with Confidence</h1>
-                <div className="scholarship-tabs-container">
-                  <h2 className="scholarship-subtitle text-center">Speak fluently. Lead with confidence. Enroll Now!</h2>
+              <h1 className="scholarship-title text-center">
+              <span className="highlight-spectrum fw-bolder">NEET</span> & <span className="highlight-spectrum fw-bolder">IIT-JEE</span> Prep with <span className="highlight-spectrum fw-bolder">Spoken English</span> Training
+              </h1>
+              <div className="scholarship-tabs-container">
+                <p className="hero-subtitle text-center">
+                  Master subjects | Communicate with clarity | Succeed with confidence. Join now!
+                </p>
                   <div className="scholarship-tabs">
                     <AnimatedButton 
                       text="Online Courses"
@@ -504,54 +571,278 @@ const Home: React.FC = () => {
                   <div className="tabs-content">
                     <div className={`tab-content ${activeTab === 'online' ? 'active' : ''} ${tabDirection}`}>
                       <h3>Discover the perfect online course</h3>
-                      <div className="course-options">
-                        <div className="course-option">
-                          <h4>Spoken English</h4>
-                          <CollisionButton
-                            text="View"
-                            href="/courses/english"
-                          />
+                      
+                      <div className="course-carousel position-relative">
+                        <div className="course-options">
+                          {/* We'll only show the first 2 visible cards at a time */}
+                          {[
+                            { name: 'NEET', href: '/courses/neet' },
+                            { name: 'IIT-JEE', href: '/courses/iit-jee' },
+                            { name: 'Spoken English', href: '/courses/english' },
+                            { name: 'Foundation Program', href: '/courses/pyramid/foundation' },
+                            { name: '10th & 12th Board', href: '/courses/pyramid/power-program' }
+                          ].map((course, index) => (
+                            <div 
+                              key={`online-${index}`} 
+                              className="course-option"
+                              data-course-index={index}
+                              data-tab="online"
+                            >
+                              <h4>{course.name}</h4>
+                              <CollisionButton
+                                text="View"
+                                href={course.href}
+                              />
+                            </div>
+                          ))}
                         </div>
-                        <div className="course-option">
-                          <h4>NEET</h4>
-                          <CollisionButton
-                            text="View"
-                            href="/courses/neet"
-                          />
-                        </div>
-                        <div className="course-option">
-                          <h4>IIT-JEE</h4>
-                          <CollisionButton
-                            text="View"
-                            href="/courses/iit-jee"
-                          />
-                        </div>
+                        <button 
+                          className="carousel-control-prev course-control" 
+                          type="button" 
+                          onClick={() => {
+                            const items = document.querySelectorAll('[data-tab="online"].course-option');
+                            const currentVisible = Array.from(items).findIndex(item => !item.classList.contains('d-none'));
+                            const totalItems = items.length;
+                            
+                            if (currentVisible > 0) {
+                              // Not at the beginning, go to previous items
+                              items.forEach((item, idx) => {
+                                const element = item as HTMLElement;
+                                if (window.innerWidth >= 768) {
+                                  // On larger screens, we show 2 cards
+                                  if (idx >= currentVisible - 2 && idx < currentVisible) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                } else {
+                                  // On smaller screens, we show 1 card
+                                  if (idx === currentVisible - 1) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                }
+                              });
+                            } else {
+                              // At the beginning, loop to the end
+                              items.forEach((item, idx) => {
+                                const element = item as HTMLElement;
+                                if (window.innerWidth >= 768) {
+                                  // On larger screens, show last 2 cards
+                                  if (idx >= totalItems - 2) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                } else {
+                                  // On smaller screens, show last card
+                                  if (idx === totalItems - 1) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                }
+                              });
+                            }
+                          }}
+                        >
+                          <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+                          <span className="visually-hidden">Previous</span>
+                        </button>
+                        <button 
+                          className="carousel-control-next course-control" 
+                          type="button"
+                          onClick={() => {
+                            const items = document.querySelectorAll('[data-tab="online"].course-option');
+                            const totalItems = items.length;
+                            const visibleItems = Array.from(items).filter(item => !item.classList.contains('d-none'));
+                            const lastVisibleIndex = parseInt(visibleItems[visibleItems.length - 1].getAttribute('data-course-index') || '0');
+                            
+                            if (lastVisibleIndex < totalItems - 1) {
+                              // Not at the end, go to next items
+                              items.forEach((item, idx) => {
+                                const element = item as HTMLElement;
+                                if (window.innerWidth >= 768) {
+                                  // On larger screens, we show 2 cards
+                                  if (idx > lastVisibleIndex && idx <= lastVisibleIndex + 2) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                } else {
+                                  // On smaller screens, we show 1 card
+                                  if (idx === lastVisibleIndex + 1) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                }
+                              });
+                            } else {
+                              // At the end, loop to the beginning
+                              items.forEach((item, idx) => {
+                                const element = item as HTMLElement;
+                                if (window.innerWidth >= 768) {
+                                  // On larger screens, show first 2 cards
+                                  if (idx < 2) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                } else {
+                                  // On smaller screens, show first card
+                                  if (idx === 0) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                }
+                              });
+                            }
+                          }}
+                        >
+                          <span className="carousel-control-next-icon" aria-hidden="true"></span>
+                          <span className="visually-hidden">Next</span>
+                        </button>
                       </div>
                     </div>
                     <div className={`tab-content ${activeTab === 'offline' ? 'active' : ''} ${tabDirection}`}>
                       <h3>Explore our offline classroom programs</h3>
-                      <div className="course-options">
-                        <div className="course-option">
-                          <h4>Spoken English</h4>
-                          <CollisionButton
-                            text="View"
-                            href="/courses/english"
-                          />
+                      
+                      <div className="course-carousel position-relative">
+                        <div className="course-options">
+                          {/* We'll only show the first 2 visible cards at a time */}
+                          {[
+                            { name: 'NEET', href: '/courses/neet' },
+                            { name: 'IIT-JEE', href: '/courses/iit-jee' },
+                            { name: 'Spoken English', href: '/courses/english' },
+                            { name: 'Foundation Program', href: '/courses/pyramid/foundation' },
+                            { name: '10th & 12th Board', href: '/courses/pyramid/power-program' }
+                          ].map((course, index) => (
+                            <div 
+                              key={`offline-${index}`} 
+                              className="course-option"
+                              data-course-index={index}
+                              data-tab="offline"
+                            >
+                              <h4>{course.name}</h4>
+                              <CollisionButton
+                                text="View"
+                                href={course.href}
+                              />
+                            </div>
+                          ))}
                         </div>
-                        <div className="course-option">
-                          <h4>NEET</h4>
-                          <CollisionButton
-                            text="View"
-                            href="/courses/neet"
-                          />
-                        </div>
-                        <div className="course-option">
-                          <h4>IIT-JEE</h4>
-                          <CollisionButton
-                            text="View"
-                            href="/courses/iit-jee"
-                          />
-                        </div>
+                        <button 
+                          className="carousel-control-prev course-control" 
+                          type="button" 
+                          onClick={() => {
+                            const items = document.querySelectorAll('[data-tab="offline"].course-option');
+                            const currentVisible = Array.from(items).findIndex(item => !item.classList.contains('d-none'));
+                            const totalItems = items.length;
+                            
+                            if (currentVisible > 0) {
+                              // Not at the beginning, go to previous items
+                              items.forEach((item, idx) => {
+                                const element = item as HTMLElement;
+                                if (window.innerWidth >= 768) {
+                                  // On larger screens, we show 2 cards
+                                  if (idx >= currentVisible - 2 && idx < currentVisible) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                } else {
+                                  // On smaller screens, we show 1 card
+                                  if (idx === currentVisible - 1) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                }
+                              });
+                            } else {
+                              // At the beginning, loop to the end
+                              items.forEach((item, idx) => {
+                                const element = item as HTMLElement;
+                                if (window.innerWidth >= 768) {
+                                  // On larger screens, show last 2 cards
+                                  if (idx >= totalItems - 2) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                } else {
+                                  // On smaller screens, show last card
+                                  if (idx === totalItems - 1) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                }
+                              });
+                            }
+                          }}
+                        >
+                          <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+                          <span className="visually-hidden">Previous</span>
+                        </button>
+                        <button 
+                          className="carousel-control-next course-control" 
+                          type="button"
+                          onClick={() => {
+                            const items = document.querySelectorAll('[data-tab="offline"].course-option');
+                            const totalItems = items.length;
+                            const visibleItems = Array.from(items).filter(item => !item.classList.contains('d-none'));
+                            const lastVisibleIndex = parseInt(visibleItems[visibleItems.length - 1].getAttribute('data-course-index') || '0');
+                            
+                            if (lastVisibleIndex < totalItems - 1) {
+                              // Not at the end, go to next items
+                              items.forEach((item, idx) => {
+                                const element = item as HTMLElement;
+                                if (window.innerWidth >= 768) {
+                                  // On larger screens, we show 2 cards
+                                  if (idx > lastVisibleIndex && idx <= lastVisibleIndex + 2) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                } else {
+                                  // On smaller screens, we show 1 card
+                                  if (idx === lastVisibleIndex + 1) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                }
+                              });
+                            } else {
+                              // At the end, loop to the beginning
+                              items.forEach((item, idx) => {
+                                const element = item as HTMLElement;
+                                if (window.innerWidth >= 768) {
+                                  // On larger screens, show first 2 cards
+                                  if (idx < 2) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                } else {
+                                  // On smaller screens, show first card
+                                  if (idx === 0) {
+                                    element.classList.remove('d-none');
+                                  } else {
+                                    element.classList.add('d-none');
+                                  }
+                                }
+                              });
+                            }
+                          }}
+                        >
+                          <span className="carousel-control-next-icon" aria-hidden="true"></span>
+                          <span className="visually-hidden">Next</span>
+                        </button>
                       </div>
                     </div>
                   </div>

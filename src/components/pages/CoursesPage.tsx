@@ -14,8 +14,8 @@ const CourseHome = () => {
     <div className="courses-home">
       <Helmet>
         <title>Academic & Skill Development Courses | SPECTRUM Education</title>
-        <meta name="description" content="Discover SPECTRUM's comprehensive academic programs, spoken English courses, handwriting classes, calligraphy training, and personality development courses. Excellence in education since 2006." />
-        <meta name="keywords" content="academic programs, spoken English, handwriting classes, calligraphy, personality development, SPECTRUM education" />
+        <meta name="description" content="Discover SPECTRUM's comprehensive education offerings including competitive exam coaching and skill development courses. Excellence in education since 2006." />
+        <meta name="keywords" content="academic programs, NEET, IIT-JEE, spoken English, handwriting, calligraphy, personality development, SPECTRUM education" />
         <link rel="canonical" href={getCanonicalUrl("/courses")} />
       </Helmet>
       <main className="container">
@@ -29,216 +29,65 @@ const CourseHome = () => {
           <p>Specializing in academic excellence and creative development since 2006</p>
         </header>
         
-        <section className="section academic-programs">
-          <h2>Our <span className="text-black">Academic</span> Programs</h2>
+        <section className="section course-categories">
+          <h2>Explore <span className="text-black">Our Course</span> Categories</h2>
           
-          <div className="row g-4">
-            <div className="col-lg-6 col-md-6 col-sm-12">
-              <div className="academic-program-card h-100 d-flex flex-column">
-                <div className="text-center mb-3">
-                  <div className="program-icon">
-                    <i className="fas fa-book"></i>
+          <div className="row g-4 mt-4">
+            <div className="col-md-6">
+              <div className="category-card spectrum-card d-flex flex-column h-100">
+                <div className="category-header text-center mb-3">
+                  <div className="category-icon">
+                    <i className="fas fa-atom"></i>
+                  </div>
+                  <h3>Spectrum</h3>
+                </div>
+                <div className="category-content">
+                  <p className="text-center">Specialized coaching for competitive examinations</p>
+                  <div className="course-features">
+                    <ul className="category-features">
+                      <li>NEET Preparation</li>
+                      <li>IIT-JEE Coaching</li>
+                      <li>Expert Faculty</li>
+                      <li>Comprehensive Study Materials</li>
+                      <li>Regular Performance Assessment</li>
+                    </ul>
                   </div>
                 </div>
-                <h3 className="text-center">Foundation Program (Class 6–12)</h3>
-                <p className="text-center">Comprehensive foundation programs in Maths, Physics, Chemistry, and Biology for ICSE, CBSE and State Board students</p>
-                
-                <ul className="program-features">
-                  <li>Live Lectures</li>
-                  <li>Doubt Solving Sessions</li>
-                  <li>Detailed Study Materials</li>
-                  <li>Regular Test Series</li>
-                  <li>Self Efficacy Programs</li>
-                </ul>
-                
-                <div className="mt-auto text-center">
-                  <CollisionButton
-                    text="Enroll Now"
-                    href="/course-registration"
-                    className="px-4"
+                <div className="category-footer text-center mt-auto">
+                  <AnimatedButton 
+                    text="Explore Spectrum Courses"
+                    href="/courses/spectrum"
+                    className="btn-category"
                   />
                 </div>
               </div>
             </div>
             
-            <div className="col-lg-6 col-md-6 col-sm-12">
-              <div className="academic-program-card h-100 d-flex flex-column">
-                <div className="text-center mb-3">
-                  <div className="program-icon">
+            <div className="col-md-6">
+              <div className="category-card pyramid-card d-flex flex-column h-100">
+                <div className="category-header text-center mb-3">
+                  <div className="category-icon">
                     <i className="fas fa-graduation-cap"></i>
                   </div>
+                  <h3>Pyramid</h3>
                 </div>
-                <h3 className="text-center">Power Program (Class 10–12)</h3>
-                <p className="text-center">Advanced exam preparation programs for Matric, CBSE, and ICSE boards with focus on conceptual clarity</p>
-                
-                <ul className="program-features">
-                  <li>Intensive Coaching</li>
-                  <li>Advanced Concept Training</li>
-                  <li>Exam-Oriented Preparation</li>
-                  <li>Performance Tracking</li>
-                  <li>Mock Tests</li>
-                </ul>
-                
-                <div className="mt-auto text-center">
-                  <CollisionButton
-                    text="Enroll Now"
-                    href="/course-registration"
-                    className="px-4"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        
-        <section className="section spoken-english">
-          <h2>Spoken English <span className="text-black">Programs</span></h2>
-          <p className="section-intro">Available for all ages - No age limit</p>
-          
-          <div className="row g-4 mb-4">
-            <div className="col-lg-4 col-md-4 col-sm-12">
-              <div className="level-box h-100 d-flex flex-column">
-                <div className="level-icon mb-3">
-                  <i className="fas fa-book-open text-primary"></i>
-                </div>
-                <h3>Basic English</h3>
-                <p className="mb-0">Grammar foundations and simple communication skills</p>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-4 col-sm-12">
-              <div className="level-box h-100 d-flex flex-column">
-                <div className="level-icon mb-3">
-                  <i className="fas fa-comments text-primary"></i>
-                </div>
-                <h3>Advanced English</h3>
-                <p className="mb-0">Structured fluency, writing & speech clarity</p>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-4 col-sm-12">
-              <div className="level-box h-100 d-flex flex-column">
-                <div className="level-icon mb-3">
-                  <i className="fas fa-users text-primary"></i>
-                </div>
-                <h3>Practical English</h3>
-                <p className="mb-0">Group discussions, debates, confidence-building</p>
-              </div>
-            </div>
-          </div>
-          
-          <div className="row g-4 mt-2">
-            <div className="col-lg-7 col-md-6 col-sm-12">
-              <div className="feature-list h-100 d-flex flex-column">
-                <h3 className="mb-3">Program Features</h3>
-                <ul className="mb-0">
-                  <li>Based on "Speech Production Methodology"</li>
-                  <li>Air-conditioned classrooms</li>
-                  <li>Short & Long-Term Courses available</li>
-                  <li>Individual attention and feedback</li>
-                </ul>
-              </div>
-            </div>
-            <div className="col-lg-5 col-md-6 col-sm-12">
-              <div className="feature-cta h-100 d-flex flex-column align-items-center justify-content-center">
-                <AnimatedButton 
-                  text="Explore the Course Details"
-                  href="/courses/english"
-                  className="english-programs-btn"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-        
-        <section className="section handwriting-calligraphy" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
-          <h2>Calligraphy <span className="text-black">&amp;</span> Handwriting <span className="text-black">Courses</span></h2>
-          <div className="row">
-            <div className="col-md-6">
-              <div className="course-card">
-                <div className="course-img">
-                  <img src="/images/handwriting.webp" alt="SPECTRUM's Handwriting Improvement Classes in Multiple Languages" />
-                </div>
-                <div className="course-content">
-                  <h3>Handwriting Classes</h3>
-                  <p>Focused on improving neatness, speed, and letter formation</p>
-                  <div className="course-details">
-                    <p><strong>Styles:</strong> Cursive, Print, Calligraphy</p>
-                    <p><strong>Languages:</strong> Hindi, English, Tamil</p>
-                  </div>
-                  <CollisionButton
-                    text="Enroll Now"
-                    href="/course-registration"
-                    className="w-100"
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6">
-              <div className="course-card">
-                <div className="course-img">
-                  <img src="/images/calligraphy.webp" alt="SPECTRUM's Professional Calligraphy Training for All Levels" />
-                </div>
-                <div className="course-content">
-                  <h3>Calligraphy Classes</h3>
-                  <p>Learn strokes, ink control, and layout design</p>
-                  <div className="course-details">
-                    <p><strong>Tools:</strong> Dip pens, brushes, markers</p>
-                    <p><strong>Levels:</strong> Beginner to Professional</p>
-                  </div>
-                  <CollisionButton
-                    text="Enroll Now"
-                    href="/course-registration"
-                    className="w-100"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        
-        <section className="section personality-development">
-          <h2>Personality Development <span className="text-black">Courses</span></h2>
-          <div className="row g-4">
-            <div className="col-lg-6 col-md-12">
-              <div className="modules-list h-100">
-                <h3 className="mb-3">Modules Include</h3>
-                <div className="row g-0">
-                  <div className="col-md-6 col-sm-12">
-                    <ul className="mb-md-0 mb-3">
-                      <li>Communication Skills</li>
-                      <li>Group Discussions</li>
-                      <li>Presentation Skills</li>
-                      <li>Interview Techniques</li>
-                      <li>Body Language & Posture</li>
-                    </ul>
-                  </div>
-                  <div className="col-md-6 col-sm-12">
-                    <ul className="mb-0">
-                      <li>Public Speaking</li>
-                      <li>Telephone Etiquette</li>
-                      <li>Accent Training</li>
-                      <li>Language Lab</li>
-                      <li>Tongue Twisters</li>
+                <div className="category-content">
+                  <p className="text-center">Comprehensive academic and skill development programs</p>
+                  <div className="course-features">
+                    <ul className="category-features">
+                      <li>Academic Foundation & Power Programs</li>
+                      <li>Spoken English Courses</li>
+                      <li>Handwriting & Calligraphy</li>
+                      <li>Personality Development</li>
+                      <li>Personalized Learning Experience</li>
                     </ul>
                   </div>
                 </div>
-              </div>
-            </div>
-            <div className="col-lg-6 col-md-12">
-              <div className="audience-box h-100 d-flex flex-column">
-                <h3 className="mb-3">Who Can Benefit</h3>
-                <div className="audience-tags mb-4">
-                  <span className="audience-tag">Students</span>
-                  <span className="audience-tag">Job Seekers</span>
-                  <span className="audience-tag">Employees</span>
-                  <span className="audience-tag">Professionals</span>
-                  <span className="audience-tag">Business Owners</span>
-                  <span className="audience-tag">Homemakers</span>
-                </div>
-                <div className="mt-auto text-center text-md-start">
+                <div className="category-footer text-center mt-auto">
                   <AnimatedButton 
-                    text="Enroll Now for the Course"
-                    href="/course-registration"
-                    className="personality-development-btn"
+                    text="Explore Pyramid Courses"
+                    href="/courses/pyramid"
+                    className="btn-category"
                   />
                 </div>
               </div>
@@ -246,43 +95,67 @@ const CourseHome = () => {
           </div>
         </section>
         
-        <section className="section features">
-          <h2><span className="text-black">Why Choose</span> Our Programs</h2>
-          <div className="row">
-            <div className="col-lg-3 col-md-6">
-              <div className="feature-item">
+        <section className="section why-choose-us">
+          <h2><span className="text-black">Why</span> Choose Us?</h2>
+          
+          <div className="row g-4">
+            <div className="col-lg-4 col-md-6">
+              <div className="feature-box">
+                <div className="feature-icon">
+                  <i className="fas fa-history"></i>
+                </div>
+                <h3>Established Legacy</h3>
+                <p>Providing quality education since 2006 with proven results</p>
+              </div>
+            </div>
+            
+            <div className="col-lg-4 col-md-6">
+              <div className="feature-box">
                 <div className="feature-icon">
                   <i className="fas fa-chalkboard-teacher"></i>
                 </div>
                 <h3>Expert Faculty</h3>
-                <p>Learn from experienced educators with proven track records of success</p>
+                <p>Learn from experienced educators passionate about student success</p>
               </div>
             </div>
-            <div className="col-lg-3 col-md-6">
-              <div className="feature-item">
+            
+            <div className="col-lg-4 col-md-6">
+              <div className="feature-box">
                 <div className="feature-icon">
-                  <i className="fas fa-book-open"></i>
+                  <i className="fas fa-book"></i>
                 </div>
-                <h3>Comprehensive Training</h3>
-                <p>Well-structured programs developed by subject experts</p>
+                <h3>Comprehensive Materials</h3>
+                <p>Access to quality study materials and resources for effective learning</p>
               </div>
             </div>
-            <div className="col-lg-3 col-md-6">
-              <div className="feature-item">
+            
+            <div className="col-lg-4 col-md-6">
+              <div className="feature-box">
                 <div className="feature-icon">
-                  <i className="fas fa-tasks"></i>
+                  <i className="fas fa-users"></i>
                 </div>
-                <h3>Regular Assessments</h3>
-                <p>Frequent tests to track progress and identify areas for improvement</p>
+                <h3>Individual Attention</h3>
+                <p>Focus on personalized learning with regular feedback and guidance</p>
               </div>
             </div>
-            <div className="col-lg-3 col-md-6">
-              <div className="feature-item">
+            
+            <div className="col-lg-4 col-md-6">
+              <div className="feature-box">
                 <div className="feature-icon">
-                  <i className="fas fa-user-cog"></i>
+                  <i className="fas fa-chart-line"></i>
                 </div>
-                <h3>Personalized Attention</h3>
-                <p>Individual guidance and mentoring to address specific learning needs</p>
+                <h3>Progress Tracking</h3>
+                <p>Regular assessments and detailed analytics to monitor improvement</p>
+              </div>
+            </div>
+            
+            <div className="col-lg-4 col-md-6">
+              <div className="feature-box">
+                <div className="feature-icon">
+                  <i className="fas fa-award"></i>
+                </div>
+                <h3>Proven Results</h3>
+                <p>Consistently helping students achieve their academic and personal goals</p>
               </div>
             </div>
           </div>
@@ -290,13 +163,14 @@ const CourseHome = () => {
         
         <section className="section cta-section">
           <div className="cta-content">
-            <h2>Start Your Journey to Success Today</h2>
-            <p>Empower yourself with our comprehensive academic and skill development programs</p>
-            <AnimatedButton 
-              text="Contact Us"
-              href="/contact"
-              className="courses-enroll-btn"
-            />
+            <h2>Begin Your Learning Journey Today</h2>
+            <p>Explore our diverse course offerings and take the first step toward academic and personal excellence</p>
+            <div className="cta-buttons">
+              <CollisionButton
+                text="Contact Us"
+                href="/contact"
+              />
+            </div>
           </div>
         </section>
       </main>
@@ -312,13 +186,14 @@ const NEETCoursePage = () => {
         <title>NEET Preparation Courses | SPECTRUM Education</title>
         <meta name="description" content="Join SPECTRUM's comprehensive NEET coaching program with expert faculty, regular tests, and proven results. Our students consistently achieve top ranks in medical entrance exams." />
         <meta name="keywords" content="NEET preparation, NEET coaching, medical entrance exam, NEET online coaching, SPECTRUM education" />
-        <link rel="canonical" href={getCanonicalUrl("/courses/neet")} />
+        <link rel="canonical" href={getCanonicalUrl("/courses/spectrum/neet")} />
       </Helmet>
       <main className="container">
         <Breadcrumbs 
           customPaths={[
             { path: '/courses', label: 'Courses' },
-            { path: '/courses/neet', label: 'NEET' }
+            { path: '/courses/spectrum', label: 'Spectrum' },
+            { path: '/courses/spectrum/neet', label: 'NEET' }
           ]} 
         />
         <header className="page-header">
@@ -541,13 +416,14 @@ const JEECoursePage = () => {
         <title>IIT-JEE Preparation Courses | SPECTRUM Education</title>
         <meta name="description" content="Prepare for IIT-JEE with SPECTRUM's expert coaching programs. Our structured approach focuses on conceptual clarity and proven strategies that have helped students secure top ranks in JEE Main and Advanced." />
         <meta name="keywords" content="IIT-JEE preparation, JEE coaching, engineering entrance exam, JEE Main, JEE Advanced, SPECTRUM education" />
-        <link rel="canonical" href={getCanonicalUrl("/courses/iit-jee")} />
+        <link rel="canonical" href={getCanonicalUrl("/courses/spectrum/iit-jee")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
           customPaths={[
             { path: '/courses', label: 'Courses' },
-            { path: '/courses/iit-jee', label: 'IIT-JEE' }
+            { path: '/courses/spectrum', label: 'Spectrum' },
+            { path: '/courses/spectrum/iit-jee', label: 'IIT-JEE' }
           ]} 
         />
         <div className="page-header">
@@ -795,13 +671,14 @@ const EnglishCoursePage = () => {
         <title>Spoken English Courses | SPECTRUM Education</title>
         <meta name="description" content="Enhance your communication skills with SPECTRUM's proven Spoken English courses. We offer Basic, Advanced, and Practical English programs designed for learners at all levels." />
         <meta name="keywords" content="spoken English, English courses, communication skills, language learning, English programs, SPECTRUM education" />
-        <link rel="canonical" href={getCanonicalUrl("/courses/english")} />
+        <link rel="canonical" href={getCanonicalUrl("/courses/pyramid/english")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
           customPaths={[
             { path: '/courses', label: 'Courses' },
-            { path: '/courses/english', label: 'Spoken English' }
+            { path: '/courses/pyramid', label: 'Pyramid' },
+            { path: '/courses/pyramid/english', label: 'Spoken English' }
           ]} 
         />
         <div className="page-header">
@@ -833,7 +710,7 @@ const EnglishCoursePage = () => {
                 <div className="text-center mt-auto">
                   <CollisionButton 
                     text="View Details"
-                    href="/courses/english/basic"
+                    href="/courses/pyramid/english/basic"
                   />
                 </div>
               </div>
@@ -858,7 +735,7 @@ const EnglishCoursePage = () => {
                 <div className="text-center mt-auto">
                   <CollisionButton 
                     text="View Details"
-                    href="/courses/english/advanced"
+                    href="/courses/pyramid/english/advanced"
                   />
                 </div>
               </div>
@@ -883,7 +760,7 @@ const EnglishCoursePage = () => {
                 <div className="text-center mt-auto">
                   <CollisionButton 
                     text="View Details"
-                    href="/courses/english/practical"
+                    href="/courses/pyramid/english/practical"
                   />
                 </div>
               </div>
@@ -987,14 +864,15 @@ const BasicEnglishPage = () => {
         <title>Basic English Course | SPECTRUM Education</title>
         <meta name="description" content="Build a strong foundation in English grammar, vocabulary, and simple conversation skills with SPECTRUM's Basic English course. Perfect for beginners looking to start their English learning journey." />
         <meta name="keywords" content="basic English, beginner English course, English grammar, vocabulary building, English for beginners, SPECTRUM education" />
-        <link rel="canonical" href={getCanonicalUrl("/courses/english/basic")} />
+        <link rel="canonical" href={getCanonicalUrl("/courses/pyramid/english/basic")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
           customPaths={[
             { path: '/courses', label: 'Courses' },
-            { path: '/courses/english', label: 'Spoken English' },
-            { path: '/courses/english/basic', label: 'Basic English' }
+            { path: '/courses/pyramid', label: 'Pyramid' },
+            { path: '/courses/pyramid/english', label: 'Spoken English' },
+            { path: '/courses/pyramid/english/basic', label: 'Basic English' }
           ]} 
         />
         <div className="page-header">
@@ -1016,35 +894,6 @@ const BasicEnglishPage = () => {
                 <li>Professionals looking to improve basic communication skills</li>
                 <li>Anyone who wants to build confidence in simple English conversations</li>
               </ul>
-              
-              {/* <div className="course-details mt-4">
-                <div className="row">
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-clock"></i>
-                      <span><strong>Duration:</strong> 3 months (36 sessions)</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-users"></i>
-                      <span><strong>Batch Size:</strong> 10-12 students</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-calendar-alt"></i>
-                      <span><strong>Frequency:</strong> 3 sessions per week</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-graduation-cap"></i>
-                      <span><strong>Certification:</strong> Yes, upon completion</span>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
               
               <div className="text-center mt-4">
                 <CollisionButton 
@@ -1173,14 +1022,15 @@ const AdvancedEnglishPage = () => {
         <title>Advanced English Course | SPECTRUM Education</title>
         <meta name="description" content="Take your English to the next level with SPECTRUM's Advanced English course. Focus on complex grammar, extensive vocabulary, and sophisticated communication skills for professional settings." />
         <meta name="keywords" content="advanced English course, fluent English speaking, English mastery, professional English, English proficiency" />
-        <link rel="canonical" href={getCanonicalUrl("/courses/english/advanced")} />
+        <link rel="canonical" href={getCanonicalUrl("/courses/pyramid/english/advanced")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
           customPaths={[
             { path: '/courses', label: 'Courses' },
-            { path: '/courses/english', label: 'Spoken English' },
-            { path: '/courses/english/advanced', label: 'Advanced English' }
+            { path: '/courses/pyramid', label: 'Pyramid' },
+            { path: '/courses/pyramid/english', label: 'Spoken English' },
+            { path: '/courses/pyramid/english/advanced', label: 'Advanced English' }
           ]} 
         />
         <div className="page-header">
@@ -1202,35 +1052,6 @@ const AdvancedEnglishPage = () => {
                 <li>Those who want to refine their grammar and vocabulary</li>
                 <li>Individuals seeking to eliminate common errors in their English</li>
               </ul>
-              
-              {/* <div className="course-details mt-4">
-                <div className="row">
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-clock"></i>
-                      <span><strong>Duration:</strong> 4 months (48 sessions)</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-users"></i>
-                      <span><strong>Batch Size:</strong> 8-10 students</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-calendar-alt"></i>
-                      <span><strong>Frequency:</strong> 3 sessions per week</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-graduation-cap"></i>
-                      <span><strong>Certification:</strong> Yes, with proficiency level</span>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
               
               <div className="text-center mt-4">
                 <CollisionButton 
@@ -1359,14 +1180,15 @@ const PracticalEnglishPage = () => {
         <title>Practical English Course | SPECTRUM Education</title>
         <meta name="description" content="Apply your English skills in real-world scenarios. Gain confidence through debates, group discussions, presentations, and interactive sessions with our Practical English program." />
         <meta name="keywords" content="practical English course, English speaking practice, conversation skills, public speaking, English confidence" />
-        <link rel="canonical" href={getCanonicalUrl("/courses/english/practical")} />
+        <link rel="canonical" href={getCanonicalUrl("/courses/pyramid/english/practical")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
           customPaths={[
             { path: '/courses', label: 'Courses' },
-            { path: '/courses/english', label: 'Spoken English' },
-            { path: '/courses/english/practical', label: 'Practical English' }
+            { path: '/courses/pyramid', label: 'Pyramid' },
+            { path: '/courses/pyramid/english', label: 'Spoken English' },
+            { path: '/courses/pyramid/english/practical', label: 'Practical English' }
           ]} 
         />
         <div className="page-header">
@@ -1388,35 +1210,6 @@ const PracticalEnglishPage = () => {
                 <li>Those who understand English but lack confidence in speaking</li>
                 <li>Anyone looking to improve their social communication skills</li>
               </ul>
-              
-              {/* <div className="course-details mt-4">
-                <div className="row">
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-clock"></i>
-                      <span><strong>Duration:</strong> 3 months (36 sessions)</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-users"></i>
-                      <span><strong>Batch Size:</strong> 8-12 students</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-calendar-alt"></i>
-                      <span><strong>Frequency:</strong> 3 sessions per week</span>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="course-detail-item">
-                      <i className="fas fa-graduation-cap"></i>
-                      <span><strong>Certification:</strong> Yes, with practical assessment</span>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
               
               <div className="text-center mt-4">
                 <CollisionButton 
@@ -1532,83 +1325,851 @@ const PracticalEnglishPage = () => {
   );
 };
 
-// Other courses page component
-const HandwritingPage = () => {
+
+
+
+
+// Foundation Program page component
+const FoundationProgramPage = () => {
+  useEffect(() => {
+    // Initialize Bootstrap accordions
+    initializeAccordions();
+  }, []);
+
   return (
-    <div className="handwriting-course">
+    <div className="foundation-program">
       <Helmet>
-        <title>Handwriting Classes | SPECTRUM Education</title>
-        <meta name="description" content="Transform your handwriting with our specialized handwriting improvement programs. Learn proper techniques, improve neatness, and develop an elegant writing style." />
-        <meta name="keywords" content="handwriting classes, handwriting improvement, neat handwriting, cursive writing, handwriting techniques" />
-        <link rel="canonical" href={getCanonicalUrl("/courses/handwriting")} />
+        <title>Foundation Program | SPECTRUM Education</title>
+        <meta name="description" content="Build a strong academic foundation with SPECTRUM's Foundation Program. Comprehensive coaching for students in classes 6-12 covering Mathematics, Physics, Chemistry, and Biology." />
+        <meta name="keywords" content="foundation program, school academics, maths coaching, science coaching, ICSE, CBSE, state board, SPECTRUM education" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/pyramid/foundation")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
           customPaths={[
             { path: '/courses', label: 'Courses' },
-            { path: '/courses/handwriting', label: 'Handwriting' }
+            { path: '/courses/pyramid', label: 'Pyramid' },
+            { path: '/courses/pyramid/foundation', label: 'Foundation Program' }
           ]} 
         />
         <div className="page-header">
-          <h1>Handwriting Classes</h1>
-          <p>Focused on improving neatness, speed, and letter formation</p>
+          <h1>Foundation Program</h1>
+          <p>Comprehensive academic coaching for students in classes 6-12</p>
         </div>
-        {/* Handwriting specific content would go here */}
+        
+        <div className="section course-description">
+          <div className="row g-4 align-items-center">
+            <div className="col-lg-7 col-md-12">
+              <h2>About the <span className="text-primary">Foundation Program</span></h2>
+              <p className="mb-4">Our Foundation Program is designed to build a strong academic base for students in classes 6-12. This comprehensive program focuses on core subjects including Mathematics, Physics, Chemistry, and Biology, tailored to ICSE, CBSE, and State Board curricula, helping students excel in their school academics and preparing them for competitive exams.</p>
+              
+              <p>This program is perfect for:</p>
+              <ul className="course-benefits mb-4">
+                <li>Students who want to excel in school academics</li>
+                <li>Those preparing for future competitive examinations</li>
+                <li>Students who need to strengthen their fundamentals in Math and Science</li>
+                <li>Learners looking for personalized attention and guidance</li>
+                <li>Students aiming to build a strong conceptual foundation</li>
+              </ul>
+              
+              <div className="d-flex flex-wrap gap-2 mb-4">
+                <span className="badge rounded-pill bg-light text-dark border">Class 6-12</span>
+                <span className="badge rounded-pill bg-light text-dark border">ICSE</span>
+                <span className="badge rounded-pill bg-light text-dark border">CBSE</span>
+                <span className="badge rounded-pill bg-light text-dark border">State Board</span>
+                <span className="badge rounded-pill bg-light text-dark border">Mathematics</span>
+                <span className="badge rounded-pill bg-light text-dark border">Physics</span>
+                <span className="badge rounded-pill bg-light text-dark border">Chemistry</span>
+                <span className="badge rounded-pill bg-light text-dark border">Biology</span>
+              </div>
+            </div>
+            <div className="col-lg-5 col-md-12">
+              <div className="course-image shadow">
+                <img src="/images/foundation.jpg" alt="Foundation Program" className="img-fluid rounded" />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="section curriculum">
+          <h2>Program <span className="text-primary">Curriculum</span></h2>
+          <p className="section-intro mb-4">Our curriculum is designed to align with school syllabi while providing additional depth and practice to master each concept.</p>
+          
+          <div className="curriculum-accordion accordion" id="foundationAccordion">
+            <div className="accordion-item">
+              <h2 className="accordion-header" id="mathematicsHeading">
+                <button className="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#mathematicsCollapse" aria-expanded="true" aria-controls="mathematicsCollapse">
+                  Mathematics
+                </button>
+              </h2>
+              <div id="mathematicsCollapse" className="accordion-collapse collapse show" aria-labelledby="mathematicsHeading" data-bs-parent="#foundationAccordion">
+                <div className="accordion-body">
+                  <ul className="curriculum-list">
+                    <li>Number Systems and Arithmetic Operations</li>
+                    <li>Algebra - Linear and Quadratic Equations</li>
+                    <li>Geometry and Mensuration</li>
+                    <li>Trigonometry and Its Applications</li>
+                    <li>Coordinate Geometry</li>
+                    <li>Statistics and Probability</li>
+                    <li>Mathematical Reasoning and Problem Solving</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            
+            <div className="accordion-item">
+              <h2 className="accordion-header" id="physicsHeading">
+                <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#physicsCollapse" aria-expanded="false" aria-controls="physicsCollapse">
+                  Physics
+                </button>
+              </h2>
+              <div id="physicsCollapse" className="accordion-collapse collapse" aria-labelledby="physicsHeading" data-bs-parent="#foundationAccordion">
+                <div className="accordion-body">
+                  <ul className="curriculum-list">
+                    <li>Mechanics - Motion, Force, and Energy</li>
+                    <li>Heat and Thermodynamics</li>
+                    <li>Waves and Sound</li>
+                    <li>Light and Optics</li>
+                    <li>Electricity and Magnetism</li>
+                    <li>Modern Physics</li>
+                    <li>Practical Applications and Problem Solving</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            
+            <div className="accordion-item">
+              <h2 className="accordion-header" id="chemistryHeading">
+                <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#chemistryCollapse" aria-expanded="false" aria-controls="chemistryCollapse">
+                  Chemistry
+                </button>
+              </h2>
+              <div id="chemistryCollapse" className="accordion-collapse collapse" aria-labelledby="chemistryHeading" data-bs-parent="#foundationAccordion">
+                <div className="accordion-body">
+                  <ul className="curriculum-list">
+                    <li>Basic Concepts - Atoms, Molecules, and Chemical Bonding</li>
+                    <li>Periodic Table and Properties of Elements</li>
+                    <li>Chemical Reactions and Equations</li>
+                    <li>Acids, Bases, and Salts</li>
+                    <li>Organic Chemistry Fundamentals</li>
+                    <li>Environmental Chemistry</li>
+                    <li>Practical Chemistry and Problem Solving</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            
+            <div className="accordion-item">
+              <h2 className="accordion-header" id="biologyHeading">
+                <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#biologyCollapse" aria-expanded="false" aria-controls="biologyCollapse">
+                  Biology
+                </button>
+              </h2>
+              <div id="biologyCollapse" className="accordion-collapse collapse" aria-labelledby="biologyHeading" data-bs-parent="#foundationAccordion">
+                <div className="accordion-body">
+                  <ul className="curriculum-list">
+                    <li>Cell Structure and Function</li>
+                    <li>Plant and Animal Physiology</li>
+                    <li>Genetics and Evolution</li>
+                    <li>Human Physiology</li>
+                    <li>Ecology and Environment</li>
+                    <li>Biodiversity and Conservation</li>
+                    <li>Practical Biology and Critical Thinking</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="section features">
+          <h2>Program <span className="text-primary">Features</span></h2>
+          <div className="row g-4">
+            <div className="col-lg-6 col-md-6">
+              <div className="feature-card h-100">
+                <div className="feature-icon">
+                  <i className="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Expert Faculty</h3>
+                <p>Learn from experienced teachers who specialize in making complex concepts easy to understand and apply, with a focus on building strong foundations.</p>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6">
+              <div className="feature-card h-100">
+                <div className="feature-icon">
+                  <i className="fas fa-book"></i>
+                </div>
+                <h3>Comprehensive Study Materials</h3>
+                <p>Receive well-structured study materials including concept notes, solved examples, practice problems, and revision sheets designed to reinforce learning.</p>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6">
+              <div className="feature-card h-100">
+                <div className="feature-icon">
+                  <i className="fas fa-clipboard-check"></i>
+                </div>
+                <h3>Regular Assessments</h3>
+                <p>Track your progress through regular tests and assessments, with detailed performance analysis to help identify strengths and areas for improvement.</p>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6">
+              <div className="feature-card h-100">
+                <div className="feature-icon">
+                  <i className="fas fa-users"></i>
+                </div>
+                <h3>Small Batch Sizes</h3>
+                <p>Benefit from personalized attention in small batch sizes, allowing teachers to address individual learning needs and provide targeted guidance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="section cta-section">
+          <div className="cta-content">
+            <h2>Enroll in Our Foundation Program Today</h2>
+            <p>Build a strong academic foundation and set yourself up for future success</p>
+            <div className="cta-buttons">
+              <AnimatedButton 
+                text="Contact Us"
+                href="/contact"
+                className="foundation-enroll-btn"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
 };
 
-// Calligraphy page component
-const CalligraphyPage = () => {
+// Power Program page component
+const PowerProgramPage = () => {
+  useEffect(() => {
+    // Initialize Bootstrap accordions
+    initializeAccordions();
+  }, []);
+
   return (
-    <div className="calligraphy-course">
+    <div className="power-program">
       <Helmet>
-        <title>Calligraphy Classes | SPECTRUM Education</title>
-        <meta name="description" content="Master the art of beautiful writing with our calligraphy courses. Learn various styles, tool handling, and artistic techniques from experienced calligraphy instructors." />
-        <meta name="keywords" content="calligraphy courses, artistic writing, calligraphy tools, decorative lettering, calligraphy art" />
-        <link rel="canonical" href={getCanonicalUrl("/courses/calligraphy")} />
+        <title>Power Program | SPECTRUM Education</title>
+        <meta name="description" content="Accelerate your academic growth with SPECTRUM's Power Program. Intensive coaching for students in classes 10-12 looking to excel in challenging competitive exams." />
+        <meta name="keywords" content="power program, competitive exam preparation, advanced coaching, intensive training, SPECTRUM education" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/pyramid/power-program")} />
       </Helmet>
       <div className="container">
         <Breadcrumbs 
           customPaths={[
             { path: '/courses', label: 'Courses' },
-            { path: '/courses/calligraphy', label: 'Calligraphy' }
+            { path: '/courses/pyramid', label: 'Pyramid' },
+            { path: '/courses/pyramid/power-program', label: 'Power Program' }
           ]} 
         />
         <div className="page-header">
-          <h1>Calligraphy Classes</h1>
-          <p>Learn strokes, ink control, and layout design</p>
+          <h1>Power Program</h1>
+          <p>Intensive training to accelerate academic excellence and competitive exam preparation</p>
         </div>
-        {/* Calligraphy specific content would go here */}
+        
+        <div className="section course-description">
+          <div className="row g-4 align-items-center">
+            <div className="col-lg-7 col-md-12">
+              <h2>About the <span className="text-primary">Power Program</span></h2>
+              <p className="mb-4">Our Power Program is an advanced, intensive course designed for students in classes 10-12 who aim to excel in challenging competitive exams. This rigorous program provides in-depth coverage of subjects at an accelerated pace, focusing on problem-solving skills, advanced concepts, and exam strategies that go beyond the regular school curriculum.</p>
+              
+              <p>This program is perfect for:</p>
+              <ul className="course-benefits mb-4">
+                <li>Students preparing for competitive examinations like Olympiads</li>
+                <li>High achievers looking for advanced academic challenges</li>
+                <li>Learners aiming to build exceptional problem-solving skills</li>
+                <li>Students preparing for future entrance exams like NEET and JEE</li>
+                <li>Those who want to develop analytical and critical thinking abilities</li>
+              </ul>
+              
+              <div className="d-flex flex-wrap gap-2 mb-4">
+                <span className="badge rounded-pill bg-light text-dark border">Class 10-12</span>
+                <span className="badge rounded-pill bg-light text-dark border">Advanced Mathematics</span>
+                <span className="badge rounded-pill bg-light text-dark border">Advanced Physics</span>
+                <span className="badge rounded-pill bg-light text-dark border">Advanced Chemistry</span>
+                <span className="badge rounded-pill bg-light text-dark border">Competitive Exams</span>
+                <span className="badge rounded-pill bg-light text-dark border">Problem Solving</span>
+              </div>
+            </div>
+            <div className="col-lg-5 col-md-12">
+              <div className="course-image shadow">
+                <img src="/images/power-program.jpg" alt="Power Program" className="img-fluid rounded" />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="section curriculum">
+          <h2>Program <span className="text-primary">Curriculum</span></h2>
+          <p className="section-intro mb-4">Our curriculum is designed to cover advanced topics that go beyond regular school syllabi, with a focus on developing higher-order thinking skills.</p>
+          
+          <div className="curriculum-accordion accordion" id="powerProgramAccordion">
+            <div className="accordion-item">
+              <h2 className="accordion-header" id="advMathematicsHeading">
+                <button className="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#advMathematicsCollapse" aria-expanded="true" aria-controls="advMathematicsCollapse">
+                  Advanced Mathematics
+                </button>
+              </h2>
+              <div id="advMathematicsCollapse" className="accordion-collapse collapse show" aria-labelledby="advMathematicsHeading" data-bs-parent="#powerProgramAccordion">
+                <div className="accordion-body">
+                  <ul className="curriculum-list">
+                    <li>Advanced Algebra and Functions</li>
+                    <li>Calculus Fundamentals (Limits, Derivatives, Integration)</li>
+                    <li>Complex Numbers and Their Applications</li>
+                    <li>Vector Algebra and 3D Geometry</li>
+                    <li>Permutation, Combination, and Probability</li>
+                    <li>Advanced Problem Solving Techniques</li>
+                    <li>Mathematical Modeling and Applications</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            
+            <div className="accordion-item">
+              <h2 className="accordion-header" id="advPhysicsHeading">
+                <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#advPhysicsCollapse" aria-expanded="false" aria-controls="advPhysicsCollapse">
+                  Advanced Physics
+                </button>
+              </h2>
+              <div id="advPhysicsCollapse" className="accordion-collapse collapse" aria-labelledby="advPhysicsHeading" data-bs-parent="#powerProgramAccordion">
+                <div className="accordion-body">
+                  <ul className="curriculum-list">
+                    <li>Mechanics - Rotational Motion and Gravitation</li>
+                    <li>Thermodynamics - Laws and Applications</li>
+                    <li>Electrostatics and Current Electricity</li>
+                    <li>Magnetism and Electromagnetic Induction</li>
+                    <li>Wave Optics and Ray Optics</li>
+                    <li>Modern Physics - Quantum Theory and Nuclear Physics</li>
+                    <li>Experimental Physics and Data Analysis</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            
+            <div className="accordion-item">
+              <h2 className="accordion-header" id="advChemistryHeading">
+                <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#advChemistryCollapse" aria-expanded="false" aria-controls="advChemistryCollapse">
+                  Advanced Chemistry
+                </button>
+              </h2>
+              <div id="advChemistryCollapse" className="accordion-collapse collapse" aria-labelledby="advChemistryHeading" data-bs-parent="#powerProgramAccordion">
+                <div className="accordion-body">
+                  <ul className="curriculum-list">
+                    <li>Chemical Bonding and Molecular Structure</li>
+                    <li>Thermodynamics and Chemical Equilibrium</li>
+                    <li>Electrochemistry and Redox Reactions</li>
+                    <li>Organic Chemistry - Reaction Mechanisms</li>
+                    <li>Coordination Compounds</li>
+                    <li>Chemical Kinetics and Surface Chemistry</li>
+                    <li>Analytical Techniques and Problem Solving</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            
+            <div className="accordion-item">
+              <h2 className="accordion-header" id="competitivePreparationHeading">
+                <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#competitivePreparationCollapse" aria-expanded="false" aria-controls="competitivePreparationCollapse">
+                  Competitive Exam Preparation
+                </button>
+              </h2>
+              <div id="competitivePreparationCollapse" className="accordion-collapse collapse" aria-labelledby="competitivePreparationHeading" data-bs-parent="#powerProgramAccordion">
+                <div className="accordion-body">
+                  <ul className="curriculum-list">
+                    <li>Olympiad-level Problem Solving</li>
+                    <li>Speed and Accuracy Techniques</li>
+                    <li>Pattern Recognition in Complex Problems</li>
+                    <li>Time Management Strategies</li>
+                    <li>Elimination Techniques for MCQs</li>
+                    <li>Competitive Exam Simulation and Analysis</li>
+                    <li>Mental Math and Shortcuts</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="section features">
+          <h2>Program <span className="text-primary">Features</span></h2>
+          <div className="row g-4">
+            <div className="col-lg-6 col-md-6">
+              <div className="feature-card h-100">
+                <div className="feature-icon">
+                  <i className="fas fa-brain"></i>
+                </div>
+                <h3>Advanced Learning Methodology</h3>
+                <p>Experience our unique teaching approach that emphasizes conceptual understanding, analytical thinking, and application of knowledge in complex situations.</p>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6">
+              <div className="feature-card h-100">
+                <div className="feature-icon">
+                  <i className="fas fa-trophy"></i>
+                </div>
+                <h3>Competitive Edge</h3>
+                <p>Gain the skills and knowledge needed to excel in school examinations as well as competitive exams through rigorous training and challenging practice.</p>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6">
+              <div className="feature-card h-100">
+                <div className="feature-icon">
+                  <i className="fas fa-chart-line"></i>
+                </div>
+                <h3>Performance Analytics</h3>
+                <p>Benefit from detailed analysis of your performance in tests and assessments, with personalized feedback and targeted improvement strategies.</p>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6">
+              <div className="feature-card h-100">
+                <div className="feature-icon">
+                  <i className="fas fa-puzzle-piece"></i>
+                </div>
+                <h3>Problem Solving Skills</h3>
+                <p>Develop advanced problem solving abilities through challenging exercises, puzzles, and real-world applications that foster critical thinking.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="section cta-section">
+          <div className="cta-content">
+            <h2>Join Our Power Program Today</h2>
+            <p>Accelerate your academic journey and prepare for competitive excellence</p>
+            <div className="cta-buttons">
+              <AnimatedButton 
+                text="Contact Us"
+                href="/contact"
+                className="power-program-enroll-btn"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
 };
 
-// Personality Development page component
-const PersonalityDevelopmentPage = () => {
+// Add new Spectrum page component
+const SpectrumPage = () => {
   return (
-    <div className="personality-development-course">
+    <div className="spectrum-page">
       <Helmet>
-        <title>Personality Development Course | SPECTRUM Education</title>
-        <meta name="description" content="Comprehensive personality development program focusing on communication skills, body language, public speaking, and overall confidence building for personal and professional growth." />
-        <meta name="keywords" content="personality development course, communication skills, confidence building, public speaking, soft skills" />
-        <link rel="canonical" href={getCanonicalUrl("/courses/personality")} />
+        <title>Spectrum Courses - NEET & IIT-JEE | SPECTRUM Education</title>
+        <meta name="description" content="SPECTRUM's premier coaching for competitive exams NEET and IIT-JEE. Specialized curriculum and expert mentorship for medical and engineering aspirants." />
+        <meta name="keywords" content="NEET coaching, IIT-JEE preparation, medical entrance, engineering entrance, SPECTRUM education" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/spectrum")} />
       </Helmet>
-      <div className="container">
+      <main className="container">
         <Breadcrumbs 
           customPaths={[
             { path: '/courses', label: 'Courses' },
-            { path: '/courses/personality', label: 'Personality Development' }
+            { path: '/courses/spectrum', label: 'Spectrum' }
           ]} 
         />
-        <div className="page-header">
-          <h1>Personality Development Courses</h1>
-          <p>Build communication skills, confidence, and professional presence</p>
-        </div>
-        {/* Personality Development specific content would go here */}
-      </div>
+        
+        <header className="page-header">
+          <h1>Spectrum Courses</h1>
+          <p>Expert coaching for competitive examinations</p>
+        </header>
+        
+        <section className="section academic-programs">
+          <h2>Our <span className="text-black">Competitive</span> Programs</h2>
+          
+          <div className="row g-4">
+            <div className="col-lg-6 col-md-6 col-sm-12">
+              <div className="academic-program-card h-100 d-flex flex-column">
+                <div className="text-center mb-3">
+                  <div className="program-icon">
+                    <i className="fas fa-heartbeat"></i>
+                  </div>
+                </div>
+                <h3 className="text-center">NEET Preparation</h3>
+                <p className="text-center">Comprehensive coaching for the National Eligibility cum Entrance Test for medical aspirants</p>
+                <div className="course-features">
+                  <ul className="program-features">
+                    <li>Expert faculty from medical background</li>
+                    <li>Subject-focused teaching approach</li>
+                    <li>Regular mock tests and assessments</li>
+                    <li>Special focus on NCERT alignments</li>
+                    <li>Practical and application-based learning</li>
+                  </ul>
+                </div>
+                <div className="mt-auto text-center">
+                  <CollisionButton
+                    text="Learn More"
+                    href="/courses/spectrum/neet"
+                    className="px-4"
+                  />
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6 col-sm-12">
+              <div className="academic-program-card h-100 d-flex flex-column">
+                <div className="text-center mb-3">
+                  <div className="program-icon">
+                    <i className="fas fa-cogs"></i>
+                  </div>
+                </div>
+                <h3 className="text-center">IIT-JEE Preparation</h3>
+                <p className="text-center">Expert coaching for Joint Entrance Examination for engineering aspirants</p>
+                <div className="course-features">
+                  <ul className="program-features">
+                    <li>Specialized faculty for Physics, Chemistry, and Mathematics</li>
+                    <li>Problem-solving centric approach</li>
+                    <li>Advanced study materials and question banks</li>
+                    <li>Regular practice tests and performance tracking</li>
+                    <li>Competitive environment for better preparation</li>
+                  </ul>
+                </div>
+                <div className="mt-auto text-center">
+                  <CollisionButton
+                    text="Learn More"
+                    href="/courses/spectrum/iit-jee"
+                    className="px-4"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section className="section why-choose-us">
+          <h2>Why <span className="text-black">Choose Spectrum</span> Courses?</h2>
+          <div className="row g-4">
+            <div className="col-md-4">
+              <div className="feature-box">
+                <div className="feature-icon">
+                  <i className="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Expert Faculty</h3>
+                <p>Learn from experienced educators with proven success in preparing students for competitive exams</p>
+              </div>
+            </div>
+            
+            <div className="col-md-4">
+              <div className="feature-box">
+                <div className="feature-icon">
+                  <i className="fas fa-book"></i>
+                </div>
+                <h3>Comprehensive Materials</h3>
+                <p>Access carefully crafted study materials, question banks, and practice papers</p>
+              </div>
+            </div>
+            
+            <div className="col-md-4">
+              <div className="feature-box">
+                <div className="feature-icon">
+                  <i className="fas fa-chart-line"></i>
+                </div>
+                <h3>Performance Tracking</h3>
+                <p>Regular assessments and detailed analytics to monitor progress and identify improvement areas</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section className="section cta-section">
+          <div className="cta-content">
+            <h2>Begin Your Journey to Success</h2>
+            <p>Join Spectrum's premier coaching programs for NEET and IIT-JEE preparation</p>
+            <div className="cta-buttons">
+              <CollisionButton
+                text="Contact Us"
+                href="/contact"
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+};
+
+// Add new Pyramid page component
+const PyramidPage = () => {
+  useEffect(() => {
+    // Initialize accordions if any
+    initializeAccordions();
+  }, []);
+
+  return (
+    <div className="pyramid-page">
+      <Helmet>
+        <title>Pyramid Courses - Academic Excellence & Skill Development | SPECTRUM Education</title>
+        <meta name="description" content="Pyramid's comprehensive academic programs, spoken English courses, handwriting classes, calligraphy training, and personality development courses. Excellence in education since 2006." />
+        <meta name="keywords" content="academic programs, spoken English, handwriting classes, calligraphy, personality development, SPECTRUM education" />
+        <link rel="canonical" href={getCanonicalUrl("/courses/pyramid")} />
+      </Helmet>
+      <main className="container">
+        <Breadcrumbs 
+          customPaths={[
+            { path: '/courses', label: 'Courses' },
+            { path: '/courses/pyramid', label: 'Pyramid' }
+          ]} 
+        />
+        
+        <header className="page-header">
+          <h1>Pyramid Courses</h1>
+          <p>Specializing in academic excellence and creative development since 2006</p>
+        </header>
+        
+        <section className="section academic-programs">
+          <h2>Our <span className="text-black">Academic</span> Programs</h2>
+          
+          <div className="row g-4">
+            <div className="col-lg-6 col-md-6 col-sm-12">
+              <div className="academic-program-card h-100 d-flex flex-column">
+                <div className="text-center mb-3">
+                  <div className="program-icon">
+                    <i className="fas fa-book"></i>
+                  </div>
+                </div>
+                <h3 className="text-center">Foundation Program (Class 6–12)</h3>
+                <p className="text-center">Comprehensive foundation programs in Maths, Physics, Chemistry, and Biology for ICSE, CBSE and State Board students</p>
+                <div className="course-features">
+                  <ul className="program-features">
+                    <li>Live Lectures</li>
+                    <li>Doubt Solving Sessions</li>
+                    <li>Detailed Study Materials</li>
+                    <li>Regular Test Series</li>
+                    <li>Self Efficacy Programs</li>
+                  </ul>
+                </div>
+                <div className="mt-auto text-center">
+                  <CollisionButton
+                    text="Learn More"
+                    href="/courses/pyramid/foundation"
+                    className="px-4"
+                  />
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6 col-sm-12">
+              <div className="academic-program-card h-100 d-flex flex-column">
+                <div className="text-center mb-3">
+                  <div className="program-icon">
+                    <i className="fas fa-graduation-cap"></i>
+                  </div>
+                </div>
+                <h3 className="text-center">Power Program (Class 10–12)</h3>
+                <p className="text-center">Advanced exam preparation programs for Matric, CBSE, and ICSE boards with focus on conceptual clarity</p>
+                <div className="course-features">
+                  <ul className="program-features">
+                    <li>Intensive Coaching</li>
+                    <li>Advanced Concept Training</li>
+                    <li>Exam-Oriented Preparation</li>
+                    <li>Performance Tracking</li>
+                    <li>Mock Tests</li>
+                  </ul>
+                </div>
+              
+                
+                <div className="mt-auto text-center">
+                  <CollisionButton
+                    text="Learn More"
+                    href="/courses/pyramid/power-program"
+                    className="px-4"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section className="section spoken-english">
+          <h2>Spoken English <span className="text-black">Programs</span></h2>
+          <p className="section-intro">Available for all ages - No age limit</p>
+          
+          <div className="row g-4 mb-4">
+            <div className="col-lg-4 col-md-4 col-sm-12">
+              <div className="level-box h-100 d-flex flex-column">
+                <div className="level-icon mb-3">
+                  <i className="fas fa-book-open text-primary"></i>
+                </div>
+                <h3>Basic English</h3>
+                <p className="mb-0">Grammar foundations and simple communication skills</p>
+              </div>
+            </div>
+            <div className="col-lg-4 col-md-4 col-sm-12">
+              <div className="level-box h-100 d-flex flex-column">
+                <div className="level-icon mb-3">
+                  <i className="fas fa-comments text-primary"></i>
+                </div>
+                <h3>Advanced English</h3>
+                <p className="mb-0">Structured fluency, writing & speech clarity</p>
+              </div>
+            </div>
+            <div className="col-lg-4 col-md-4 col-sm-12">
+              <div className="level-box h-100 d-flex flex-column">
+                <div className="level-icon mb-3">
+                  <i className="fas fa-users text-primary"></i>
+                </div>
+                <h3>Practical English</h3>
+                <p className="mb-0">Group discussions, debates, confidence-building</p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="row g-4 mt-2">
+            <div className="col-lg-7 col-md-6 col-sm-12">
+              <div className="feature-list h-100 d-flex flex-column">
+                <h3 className="mb-3">Program Features</h3>
+                <ul className="mb-0">
+                  <li>Based on "Speech Production Methodology"</li>
+                  <li>Air-conditioned classrooms</li>
+                  <li>Short & Long-Term Courses available</li>
+                  <li>Individual attention and feedback</li>
+                </ul>
+              </div>
+            </div>
+            <div className="col-lg-5 col-md-6 col-sm-12">
+              <div className="feature-cta h-100 d-flex flex-column align-items-center justify-content-center">
+                <AnimatedButton 
+                  text="Explore the Course Details"
+                  href="/courses/pyramid/english"
+                  className="english-programs-btn"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section className="section handwriting-calligraphy" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
+          <h2>Calligraphy <span className="text-black">&amp;</span> Handwriting <span className="text-black">Courses</span></h2>
+          <div className="row">
+            <div className="col-md-6">
+              <div className="course-card">
+                <div className="course-img">
+                  <img src="/images/handwriting.webp" alt="SPECTRUM's Handwriting Improvement Classes in Multiple Languages" />
+                </div>
+                <div className="course-content">
+                  <h3>Handwriting Classes</h3>
+                  <p>Focused on improving neatness, speed, and letter formation</p>
+                  <div className="course-details">
+                    <p><strong>Styles:</strong> Cursive, Print, Calligraphy</p>
+                    <p><strong>Languages:</strong> Hindi, English, Tamil</p>
+                  </div>
+                  <CollisionButton
+                    text="Enroll Now"
+                    href="/course-registration"
+                    className="w-100"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="col-md-6">
+              <div className="course-card">
+                <div className="course-img">
+                  <img src="/images/calligraphy.webp" alt="SPECTRUM's Professional Calligraphy Training for All Levels" />
+                </div>
+                <div className="course-content">
+                  <h3>Calligraphy Classes</h3>
+                  <p>Learn strokes, ink control, and layout design</p>
+                  <div className="course-details">
+                    <p><strong>Tools:</strong> Dip pens, brushes, markers</p>
+                    <p><strong>Levels:</strong> Beginner to Professional</p>
+                  </div>
+                  <CollisionButton
+                    text="Enroll Now"
+                    href="/course-registration"
+                    className="w-100"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section id="personality" className="section personality-development">
+          <h2>Personality Development <span className="text-black">Courses</span></h2>
+          <div className="row g-4">
+            <div className="col-lg-3 col-md-6 col-sm-12">
+              <div className="pd-course-card h-100 d-flex flex-column text-center">
+                <div className="icon-wrapper">
+                  <div className="course-icon">
+                    <i className="fas fa-microphone"></i>
+                  </div>
+                </div>
+                <h3>Public Speaking</h3>
+                <p>Master the art of effective communication and overcome stage fear</p>
+                <div className="mt-auto">
+                  <CollisionButton
+                    text="Enroll Now"
+                    href="/course-registration"
+                    className="btn-sm"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="col-lg-3 col-md-6 col-sm-12">
+              <div className="pd-course-card h-100 d-flex flex-column text-center">
+                <div className="icon-wrapper">
+                  <div className="course-icon">
+                    <i className="fas fa-handshake"></i>
+                  </div>
+                </div>
+                <h3>Interview Skills</h3>
+                <p>Prepare for academic and job interviews with confidence</p>
+                <div className="mt-auto">
+                  <CollisionButton
+                    text="Enroll Now"
+                    href="/course-registration"
+                    className="btn-sm"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="col-lg-3 col-md-6 col-sm-12">
+              <div className="pd-course-card h-100 d-flex flex-column text-center">
+                <div className="icon-wrapper">
+                  <div className="course-icon">
+                    <i className="fas fa-brain"></i>
+                  </div>
+                </div>
+                <h3>Soft Skills</h3>
+                <p>Develop essential interpersonal and professional skills</p>
+                <div className="mt-auto">
+                  <CollisionButton
+                    text="Enroll Now"
+                    href="/course-registration"
+                    className="btn-sm"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="col-lg-3 col-md-6 col-sm-12">
+              <div className="pd-course-card h-100 d-flex flex-column text-center">
+                <div className="icon-wrapper">
+                  <div className="course-icon">
+                    <i className="fas fa-user-tie"></i>
+                  </div>
+                </div>
+                <h3>Grooming</h3>
+                <p>Learn professional etiquette and personal presentation</p>
+                <div className="mt-auto">
+                  <CollisionButton
+                    text="Enroll Now"
+                    href="/course-registration"
+                    className="btn-sm"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   );
 };
@@ -1661,19 +2222,27 @@ const CoursesPage: React.FC = () => {
       </Helmet>
       <Routes>
         <Route path="/" element={<CourseHome />} />
-        <Route path="/neet" element={<NEETCoursePage />} />
-        <Route path="/iit-jee" element={<JEECoursePage />} />
-        <Route path="/english" element={<EnglishCoursePage />} />
-        <Route path="/handwriting" element={<HandwritingPage />} />
-        <Route path="/calligraphy" element={<CalligraphyPage />} />
-        <Route path="/personality" element={<PersonalityDevelopmentPage />} />
-        <Route path="/english/basic" element={<BasicEnglishPage />} />
-        <Route path="/english/advanced" element={<AdvancedEnglishPage />} />
-        <Route path="/english/practical" element={<PracticalEnglishPage />} />
+        <Route path="/spectrum" element={<SpectrumPage />} />
+        <Route path="/pyramid" element={<PyramidPage />} />
+        <Route path="/spectrum/neet" element={<NEETCoursePage />} />
+        <Route path="/spectrum/iit-jee" element={<JEECoursePage />} />
+        <Route path="/pyramid/english" element={<EnglishCoursePage />} />
+        <Route path="/pyramid/foundation" element={<FoundationProgramPage />} />
+        <Route path="/pyramid/power-program" element={<PowerProgramPage />} />
+        <Route path="/pyramid/english/basic" element={<BasicEnglishPage />} />
+        <Route path="/pyramid/english/advanced" element={<AdvancedEnglishPage />} />
+        <Route path="/pyramid/english/practical" element={<PracticalEnglishPage />} />
+        {/* Legacy routes redirects to maintain backward compatibility */}
+        <Route path="/neet" element={<Navigate to="/courses/spectrum/neet" replace />} />
+        <Route path="/iit-jee" element={<Navigate to="/courses/spectrum/iit-jee" replace />} />
+        <Route path="/english" element={<Navigate to="/courses/pyramid/english" replace />} />
+        <Route path="/english/basic" element={<Navigate to="/courses/pyramid/english/basic" replace />} />
+        <Route path="/english/advanced" element={<Navigate to="/courses/pyramid/english/advanced" replace />} />
+        <Route path="/english/practical" element={<Navigate to="/courses/pyramid/english/practical" replace />} />
         <Route path="*" element={<Navigate to="/courses" replace />} />
       </Routes>
     </div>
   );
 };
 
-export default CoursesPage; 
+export default CoursesPage;

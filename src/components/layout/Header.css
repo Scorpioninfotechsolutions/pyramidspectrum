@@ -178,7 +178,7 @@
   background-color: #fff;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
-  width: 250px;
+  width: 200px;
   padding: 10px 0;
   opacity: 0;
   visibility: hidden;
@@ -207,9 +207,20 @@
   box-sizing: border-box;
 }
 
+.submenu-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -10px;
+  width: 20px;
+  height: 100%;
+  background-color: transparent;
+  z-index: 99;
+}
+
 .submenu-item > a {
   display: flex;
-  padding: 10px 20px;
+  padding: 10px 15px;
   color: #333;
   text-decoration: none;
   font-size: 14px;
@@ -226,31 +237,35 @@
 }
 
 .submenu-item > a i {
-  margin-left: auto;
+  margin-left: 10px;
   font-size: 12px;
   color: #888;
+  flex-shrink: 0;
 }
 
 .submenu-dropdown {
   position: absolute;
   top: 0;
-  left: 100%;
+  left: calc(100% + 8px);
   background-color: #fff;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
-  width: 200px;
+  width: 180px;
   padding: 10px 0;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s ease;
+  transition: opacity 0.4s ease 0.15s, visibility 0.4s ease 0.15s, transform 0.25s ease;
   z-index: 101;
   max-width: none !important;
   flex-shrink: 0;
+  transform: translateX(-5px);
 }
 
 .submenu-item:hover .submenu-dropdown {
   opacity: 1;
   visibility: visible;
+  transform: translateX(0);
+  transition-delay: 0s;
 }
 
 .submenu-dropdown ul {
@@ -267,7 +282,7 @@
 
 .submenu-dropdown ul li a {
   display: block;
-  padding: 8px 20px;
+  padding: 8px 15px;
   color: #333;
   text-decoration: none;
   font-size: 14px;
@@ -377,7 +392,7 @@
 /* Responsive styles */
 @media (max-width: 1399px) and (min-width: 1200px) {
   .submenu {
-    width: 250px;
+    width: 200px;
   }
   
   .menu-item:nth-last-child(-n+2) .submenu {
@@ -388,7 +403,7 @@
 
 @media (max-width: 1199px) {
   .submenu {
-    width: 220px;
+    width: 180px;
   }
   
   .menu-item {
@@ -401,53 +416,10 @@
   }
 
   .submenu-dropdown {
-    width: 180px;
-  }
-}
-
-@media (max-width: 1024px) {
-  .submenu {
-    width: 250px;
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
+    width: 160px;
   }
   
-  .menu-item:nth-last-child(-n+3) .submenu {
-    right: 0;
-    left: auto;
-    transform: none;
-  }
-}
-
-@media (max-width: 991px) {
-  .site-header {
-    padding: 10px 0;
-    z-index: 1000;
-  }
-
-  .site-header.scrolled {
-    padding: 8px 0;
-  }
-  
-  .logo img {
-    max-height: 45px;
-  }
-  
-  .logo-text {
-    font-size: 20px;
-  }
-  
-  .logo-subtitle {
-    font-size: 10px;
-    margin-top: -3px;
-  }
-  
-  .logo-year {
-    font-size: 9px;
-    margin-left: 25px;
-  }
-  
+  /* Mobile menu toggle - enable at 1199px */
   .mobile-menu-toggle {
     display: block;
   }
@@ -528,13 +500,14 @@
     visibility: visible;
     transition: all 0.3s ease;
     background-color: transparent;
+    transform: none; /* Reset transform for mobile */
   }
   
   .submenu-item.active .submenu-dropdown {
     max-height: 500px;
     padding: 5px 0 5px 20px;
     border-left: 2px solid #ff8800;
-    margin: 5px 0;
+    margin: 5px 0 5px 10px; /* Add horizontal gap on mobile with margin */
   }
   
   .submenu-dropdown ul li a {
@@ -619,10 +592,9 @@
   }
   
   .mobile-menu-toggle.active span:nth-child(3) {
-    transform: rotate(-45deg) translate(4px, -5px);
+    transform: rotate(-45deg) translate(4px, -4px);
   }
-  
-  /* Remove unused animations in mobile */
+
   .main-navigation::before,
   .main-navigation::after {
     display: none;
@@ -702,6 +674,38 @@
   }
 }
 
+@media (max-width: 1024px) {
+  /* Styles specific to 1024px and below, but not in mobile menu mode */
+}
+
+@media (max-width: 991px) {
+  .site-header {
+    padding: 10px 0;
+  }
+
+  .site-header.scrolled {
+    padding: 8px 0;
+  }
+  
+  .logo img {
+    max-height: 45px;
+  }
+  
+  .logo-text {
+    font-size: 20px;
+  }
+  
+  .logo-subtitle {
+    font-size: 10px;
+    margin-top: -3px;
+  }
+  
+  .logo-year {
+    font-size: 9px;
+    margin-left: 25px;
+  }
+}
+
 @media (max-width: 576px) {
   .site-header {
     padding: 8px 0;
@@ -775,12 +779,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
   box-sizing: border-box;
+  max-width: 130px; /* Add max-width to prevent text overflow */
+  display: inline-block; /* Ensure the max-width applies */
+  vertical-align: middle;
 }
 
 .submenu-item > a span {
   white-space: nowrap; /* Prevent text wrapping */
   overflow: hidden;
   text-overflow: ellipsis;
+  vertical-align: middle;
 }
 
 /* Ensure proper fixed width for submenu-dropdown */
@@ -796,4 +804,128 @@
 .submenu-list,
 .submenu-dropdown ul {
   width: 100%;
+}
+
+/* Special handling for longer items like "Spoken English" */
+.submenu-item > a[href="/courses/pyramid/english"] {
+  display: flex;
+  align-items: center;
+}
+
+.submenu-item > a[href="/courses/pyramid/english"] .fixed-width-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.submenu-item > a[href="/courses/pyramid/english"] i {
+  position: relative;
+  top: 0;
+  margin-left: 8px;
+}
+
+/* Fix for Spoken English sub-dropdown */
+.submenu-item .submenu-dropdown {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.submenu-item:hover > .submenu-dropdown {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ensure the Spoken English's submenu is only visible on hover */
+li.submenu-item:nth-child(1) .submenu-dropdown {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+li.submenu-item:nth-child(1):hover .submenu-dropdown {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Reset some of our previous attempts to get a clean implementation */
+.submenu-dropdown .submenu-item .submenu-dropdown {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, visibility 0.2s ease !important;
+  transition-delay: 0.05s;
+}
+
+.submenu-dropdown .submenu-item:hover .submenu-dropdown {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transition-delay: 0s !important;
+}
+
+/* Force hide nested dropdown for non-mobile */
+@media (min-width: 1200px) {
+  /* Enhanced dropdown gap and hover effects */
+  .submenu-dropdown {
+    left: calc(100% + 10px); /* Slightly larger gap for desktop */
+    transform-origin: left center;
+    transform: translateX(-10px);
+  }
+  
+  .submenu-item:hover .submenu-dropdown {
+    transform: translateX(0);
+  }
+  
+  /* Create a bridge element using pseudo-element */
+  .submenu-dropdown::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -10px; /* Bridge the gap */
+    width: 10px; /* Width of bridge = size of gap */
+    height: 100%;
+    background-color: transparent;
+  }
+  
+  /* Direct targeting of the Spoken English menu structure */
+  .submenu-list > li > .submenu-dropdown > ul > li.submenu-item > .submenu-dropdown {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  
+  .submenu-list > li > .submenu-dropdown > ul > li.submenu-item:hover > .submenu-dropdown {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Specifically targeting the Spoken English dropdown */
+.submenu-item[class*="spoken-english-courses"] .submenu-dropdown {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+  transition: opacity 0.4s ease 0.2s, visibility 0.4s ease 0.2s, transform 0.25s ease;
+}
+
+.submenu-item[class*="spoken-english-courses"]:hover .submenu-dropdown {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+/* Extra-wide bridge for nested Spoken English dropdown */
+.submenu-item[class*="spoken-english-courses"]::after {
+  width: 30px;
+  right: -15px;
+}
+
+.submenu-item[class*="spoken-english-courses"] .submenu-dropdown::before {
+  width: 15px;
+  left: -15px;
+}
+
+/* Make sure hover state works properly with transitions */
+.submenu-dropdown {
+  transition: opacity 0.4s ease 0.15s, visibility 0.4s ease 0.15s, transform 0.25s ease;
 } 

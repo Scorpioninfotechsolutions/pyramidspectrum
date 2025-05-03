@@ -25,9 +25,13 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ customPaths, items }) => {
     'books': 'Books',
     'about': 'About',
     'contact': 'Contact',
+    'spectrum': 'Spectrum',
+    'pyramid': 'Pyramid',
     'iit-jee': 'IIT-JEE',
     'neet': 'NEET',
+    'english': 'Spoken English',
     'foundation': 'Foundation',
+    'power-program': 'Power Program',
     'online': 'Online',
     'offline': 'Offline',
     'class-11': 'Class 11',
@@ -38,6 +42,9 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ customPaths, items }) => {
     'class-8': 'Class 8',
     'class-9': 'Class 9',
     'class-10': 'Class 10',
+    'basic': 'Basic English',
+    'advanced': 'Advanced English',
+    'practical': 'Practical English',
   };
 
   // Use items if provided, then customPaths, otherwise generate from URL

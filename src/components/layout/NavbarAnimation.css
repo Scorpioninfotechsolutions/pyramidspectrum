@@ -79,7 +79,7 @@
 }
 
 /* Medium screen adjustments */
-@media (min-width: 992px) and (max-width: 1400px) {
+@media (min-width: 1200px) and (max-width: 1400px) {
   .submenu {
     transition: all 0.3s ease, transform 0.3s ease;
     will-change: opacity, visibility, transform;
@@ -92,7 +92,7 @@
 }
 
 /* Mobile adjustments */
-@media (max-width: 991px) {
+@media (max-width: 1199px) {
   .menu-item > a::after {
     bottom: 5px;
   }

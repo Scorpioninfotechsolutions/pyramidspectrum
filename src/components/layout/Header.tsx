@@ -138,10 +138,9 @@ const Header: React.FC = () => {
                 height="60" 
               />
               <div className="logo-text-container">
-                {/* <span className="logo-text letter-spacing-pyramid">PYRAMID</span> */}
                 <span className="logo-text">SPECTRUM</span>
-                <span className="logo-subtitle">by Pyramid Academy</span>
-                <span className="logo-year">( since 2006 )</span>
+                {/* <span className="logo-subtitle">by Pyramid Academy</span> */}
+                {/* <span className="logo-year">( since 2006 )</span> */}
               </div>
             </Link>
           </div>
@@ -167,29 +166,42 @@ const Header: React.FC = () => {
                 {(showCourses || isMobile) && (
                   <div className={`submenu ${showCourses ? 'active' : ''}`}>
                     <ul className="submenu-list">
-                      <li className={`submenu-item ${activeSubmenuItems['spoken-english-courses'] ? 'active' : ''}`}
-                          onClick={(e) => { e.stopPropagation(); handleSubItemToggle('spoken-english-courses'); }}>
-                        <Link to="/courses/english" onClick={(e) => isMobile ? e.preventDefault() : null}>
-                          <span className="fixed-width-container">Spoken English</span> <i className="fas fa-chevron-right"></i>
+                      <li className={`submenu-item ${activeSubmenuItems['spectrum-courses'] ? 'active' : ''}`}
+                          onClick={(e) => { e.stopPropagation(); handleSubItemToggle('spectrum-courses'); }}>
+                        <Link to="/courses/spectrum" onClick={(e) => isMobile ? e.preventDefault() : null}>
+                          <span className="fixed-width-container">Spectrum</span> <i className="fas fa-chevron-right"></i>
                         </Link>
-                        <div className={`submenu-dropdown ${activeSubmenuItems['spoken-english-courses'] ? 'active' : ''}`}>
+                        <div className={`submenu-dropdown ${activeSubmenuItems['spectrum-courses'] ? 'active' : ''}`}>
                           <ul>
-                            <li><Link to="/courses/english/basic" onClick={handleMobileLinkClick}><span className="fixed-width-container">Basic English</span></Link></li>
-                            <li><Link to="/courses/english/advanced" onClick={handleMobileLinkClick}><span className="fixed-width-container">Advanced English</span></Link></li>
-                            <li><Link to="/courses/english/practical" onClick={handleMobileLinkClick}><span className="fixed-width-container">Practical English</span></Link></li>
+                            <li><Link to="/courses/spectrum/neet" onClick={handleMobileLinkClick}><span className="fixed-width-container">NEET</span></Link></li>
+                            <li><Link to="/courses/spectrum/iit-jee" onClick={handleMobileLinkClick}><span className="fixed-width-container">IIT-JEE</span></Link></li>
                           </ul>
                         </div>
                       </li>
-                      <li className={`submenu-item ${activeSubmenuItems['neet-courses'] ? 'active' : ''}`} 
-                          onClick={(e) => { e.stopPropagation(); handleSubItemToggle('neet-courses'); }}>
-                        <Link to="/courses/neet" onClick={handleMobileLinkClick}>
-                          <span className="fixed-width-container">NEET</span>
-                        </Link>  
-                      </li>
-                      <li className="submenu-item">
-                        <Link to="/courses/iit-jee" onClick={handleMobileLinkClick}>
-                          <span className="fixed-width-container">IIT-JEE</span>
+                      <li className={`submenu-item ${activeSubmenuItems['pyramid-courses'] ? 'active' : ''}`}
+                          onClick={(e) => { e.stopPropagation(); handleSubItemToggle('pyramid-courses'); }}>
+                        <Link to="/courses/pyramid" onClick={(e) => isMobile ? e.preventDefault() : null}>
+                          <span className="fixed-width-container">Pyramid</span> <i className="fas fa-chevron-right"></i>
                         </Link>
+                        <div className={`submenu-dropdown ${activeSubmenuItems['pyramid-courses'] ? 'active' : ''}`}>
+                          <ul>
+                            <li className={`submenu-item ${activeSubmenuItems['spoken-english-courses'] ? 'active' : ''}`}
+                                onClick={(e) => { e.stopPropagation(); handleSubItemToggle('spoken-english-courses'); }}>
+                              <Link to="/courses/pyramid/english" onClick={(e) => isMobile ? e.preventDefault() : null}>
+                                <span className="fixed-width-container">Spoken English</span> <i className="fas fa-chevron-right"></i>
+                              </Link>
+                              <div className={`submenu-dropdown ${activeSubmenuItems['spoken-english-courses'] ? 'active' : ''}`}>
+                                <ul>
+                                  <li><Link to="/courses/pyramid/english/basic" onClick={handleMobileLinkClick}><span className="fixed-width-container">Basic English</span></Link></li>
+                                  <li><Link to="/courses/pyramid/english/advanced" onClick={handleMobileLinkClick}><span className="fixed-width-container">Advanced English</span></Link></li>
+                                  <li><Link to="/courses/pyramid/english/practical" onClick={handleMobileLinkClick}><span className="fixed-width-container">Practical English</span></Link></li>
+                                </ul>
+                              </div>
+                            </li>
+                            <li><Link to="/courses/pyramid/foundation" onClick={handleMobileLinkClick}><span className="fixed-width-container">Foundation</span></Link></li>
+                            <li><Link to="/courses/pyramid/power-program" onClick={handleMobileLinkClick}><span className="fixed-width-container">Power Program</span></Link></li>
+                          </ul>
+                        </div>
                       </li>
                     </ul>
                   </div>
