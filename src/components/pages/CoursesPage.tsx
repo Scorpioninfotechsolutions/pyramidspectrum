@@ -161,6 +161,41 @@ const CourseHome = () => {
           </div>
         </section>
         
+        <section className="section smart-tuition">
+          <h2 className="text-center">
+            <span className="text-black">Smart</span> Tuition – Class 6 Onwards
+          </h2>
+          <div className="row">
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-book"></i>
+                </div>
+                <h3>Daily Classes with Concept Notes</h3>
+                <p className="mb-0">Regular classes reinforced with comprehensive concept notes for better retention</p>
+              </div>
+            </div>
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-tasks"></i>
+                </div>
+                <h3>Homework Help & Exam Readiness</h3>
+                <p className="mb-0">Support for assignments and thorough preparation for all examinations</p>
+              </div>
+            </div>
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-chart-line"></i>
+                </div>
+                <h3>Join Early. Learn Smart. Lead Ahead.</h3>
+                <p className="mb-0">Build a strong foundation early for greater academic success</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
         <section className="section cta-section">
           <div className="cta-content">
             <h2>Begin Your Learning Journey Today</h2>
@@ -238,7 +273,7 @@ const NEETCoursePage = () => {
             <div className="col-lg-6 col-md-12">
               <div className="online-coaching-image">
                 <img 
-                  src="/images/online-NEET.webp" 
+                  src="/images/banner/NEET.png" 
                   alt="SPECTRUM's Expert NEET Online Coaching Program with Proven Results" 
                   className="img-fluid"
                 />
@@ -468,7 +503,7 @@ const JEECoursePage = () => {
             <div className="col-lg-6 col-md-12">
               <div className="online-coaching-image">
                 <img 
-                  src="/images/online-IIT.webp" 
+                  src="/images/banner/IIT_JEE.png" 
                   alt="SPECTRUM's IIT-JEE Online Coaching with Strategic Preparation Methods" 
                   className="img-fluid"
                 />
@@ -666,7 +701,7 @@ const JEECoursePage = () => {
 // English course page component
 const EnglishCoursePage = () => {
   return (
-    <div className="english-courses">
+    <div className="english-courses spoken-english-page">
       <Helmet>
         <title>Spoken English Courses | SPECTRUM Education</title>
         <meta name="description" content="Enhance your communication skills with SPECTRUM's proven Spoken English courses. We offer Basic, Advanced, and Practical English programs designed for learners at all levels." />
@@ -686,7 +721,78 @@ const EnglishCoursePage = () => {
           <p>Master English communication skills for all levels</p>
         </div>
         
-        <div className="section english-overview">
+        <div className="section english-skills" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
+          <h2><span className="text-black">THE 4 SKILLS IN</span> <span className="text-blue">ENGLISH</span> <span className="text-black">- LSRW</span></h2>
+          <p className="section-intro mb-5">Mastering a language requires developing four key skills. Our comprehensive approach ensures you build proficiency in all areas.</p>
+          
+          <div className="row g-4">
+            <div className="col-lg-3 col-md-6 col-sm-12">
+              <div className="skill-card h-100 d-flex flex-column">
+                <div className="skill-icon mb-3">
+                  <i className="fas fa-headphones"></i>
+                </div>
+                <h3>LISTENING</h3>
+                <p>The first step in learning any language. Helps you understand pronunciation, tone, and context.</p>
+                <ul className="skill-highlights mt-3">
+                  <li>Comprehension exercises</li>
+                  <li>Listening to native speakers</li>
+                  <li>Understanding different accents</li>
+                  <li>Audio-based activities</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div className="col-lg-3 col-md-6 col-sm-12">
+              <div className="skill-card speaking-card h-100 d-flex flex-column">
+                <div className="skill-icon mb-3">
+                  <i className="fas fa-comments"></i>
+                </div>
+                <h3>SPEAKING</h3>
+                <p>Essential for real-time communication. Builds fluency, confidence, and the ability to express thoughts clearly.</p>
+                <ul className="skill-highlights mt-3">
+                  <li>Conversation practice</li>
+                  <li>Pronunciation drills</li>
+                  <li>Public speaking opportunities</li>
+                  <li>Role-play exercises</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div className="col-lg-3 col-md-6 col-sm-12">
+              <div className="skill-card h-100 d-flex flex-column">
+                <div className="skill-icon mb-3">
+                  <i className="fas fa-book-open"></i>
+                </div>
+                <h3>READING</h3>
+                <p>Expands vocabulary, improves grammar, and strengthens comprehension. Exposes you to different writing styles and ideas.</p>
+                <ul className="skill-highlights mt-3">
+                  <li>Structured reading exercises</li>
+                  <li>Comprehension techniques</li>
+                  <li>Vocabulary building</li>
+                  <li>Critical analysis skills</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div className="col-lg-3 col-md-6 col-sm-12">
+              <div className="skill-card writing-card h-100 d-flex flex-column">
+                <div className="skill-icon mb-3">
+                  <i className="fas fa-pen"></i>
+                </div>
+                <h3>WRITING</h3>
+                <p>Sharpens grammar, structure, and clarity. Allows you to organize thoughts and communicate effectively in formal and informal settings.</p>
+                <ul className="skill-highlights mt-3">
+                  <li>Grammar practice</li>
+                  <li>Essay writing</li>
+                  <li>Business communication</li>
+                  <li>Creative expression</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="section english-overview" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
           <h2><span className="text-black">Our</span> <span className="text-blue">English</span> <span className="text-black">Programs</span></h2>
           <p className="section-intro mb-5">Our specialized English programs are designed to help learners of all ages and backgrounds develop strong communication skills in English. With a focus on practical application and confidence building, our courses create a supportive environment for language learning.</p>
           
@@ -768,7 +874,116 @@ const EnglishCoursePage = () => {
           </div>
         </div>
         
-        <div className="section program-features">
+        {/* Importance of Spoken English Section */}
+        <div className="section importance-english" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
+          <h2><span className="text-black">IMPORTANCE OF</span> <span className="text-blue">SPOKEN ENGLISH</span></h2>
+          <p className="section-intro mb-5">Effective English communication is a vital skill in today's interconnected world, opening doors to numerous opportunities in various aspects of life.</p>
+          
+          <div className="row g-4">
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="importance-card d-flex align-items-center">
+                <div className="importance-number">1</div>
+                <div className="importance-content ms-3">
+                  <h3>CAREER ADVANTAGE</h3>
+                  <p>Opens up better job and promotion opportunities</p>
+                </div>
+                <div className="importance-icon ms-auto">
+                  <i className="fas fa-briefcase"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="importance-card d-flex align-items-center">
+                <div className="importance-number">2</div>
+                <div className="importance-content ms-3">
+                  <h3>GLOBAL COMMUNICATION</h3>
+                  <p>Helps you connect with people worldwide</p>
+                </div>
+                <div className="importance-icon ms-auto">
+                  <i className="fas fa-globe"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="importance-card d-flex align-items-center">
+                <div className="importance-number">3</div>
+                <div className="importance-content ms-3">
+                  <h3>EDUCATION ACCESS</h3>
+                  <p>Makes learning easier, especially in higher education</p>
+                </div>
+                <div className="importance-icon ms-auto">
+                  <i className="fas fa-book-open"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="importance-card d-flex align-items-center">
+                <div className="importance-number">4</div>
+                <div className="importance-content ms-3">
+                  <h3>CONFIDENCE BOOST</h3>
+                  <p>Improves public speaking and self-expression</p>
+                </div>
+                <div className="importance-icon ms-auto">
+                  <i className="fas fa-video"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="importance-card d-flex align-items-center">
+                <div className="importance-number">5</div>
+                <div className="importance-content ms-3">
+                  <h3>DIGITAL WORLD</h3>
+                  <p>Unlocks access to online courses, videos, and information</p>
+                </div>
+                <div className="importance-icon ms-auto">
+                  <i className="fas fa-plane"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="importance-card d-flex align-items-center">
+                <div className="importance-number">6</div>
+                <div className="importance-content ms-3">
+                  <h3>TRAVEL EASE</h3>
+                  <p>Makes international travel smoother and more enjoyable</p>
+                </div>
+                <div className="importance-icon ms-auto">
+                  <i className="fas fa-user-tie"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="importance-card d-flex align-items-center">
+                <div className="importance-number">7</div>
+                <div className="importance-content ms-3">
+                  <h3>PROFESSIONAL GROWTH</h3>
+                  <p>Essential in meetings, presentations, and networking</p>
+                </div>
+                <div className="importance-icon ms-auto">
+                  <i className="fas fa-chart-line"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-lg-6 col-md-12 mb-4 d-flex align-items-center justify-content-center">
+              <div className="importance-contact-btn text-center">
+                <h3 className="mb-3">Ready to improve your English skills?</h3>
+                <CollisionButton 
+                  text="Contact Us"
+                  href="/contact"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="section program-features" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
           <h2><span className="text-black">Program</span> Features</h2>
           <div className="row g-4">
             <div className="col-lg-6 col-md-6">
@@ -833,7 +1048,7 @@ const EnglishCoursePage = () => {
           </div>
         </div>
         
-        <div className="section cta-section">
+        {/* <div className="section cta-section">
           <div className="cta-content">
             <h2>Begin Your English Learning Journey Today</h2>
             <p>Gain confidence, improve your career prospects, and open new opportunities with enhanced communication skills</p>
@@ -845,7 +1060,7 @@ const EnglishCoursePage = () => {
               />
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
@@ -859,12 +1074,17 @@ const BasicEnglishPage = () => {
   }, []);
 
   return (
-    <div className="basic-english">
+    <div className="english-courses spoken-english-page">
       <Helmet>
         <title>Basic English Course | SPECTRUM Education</title>
         <meta name="description" content="Build a strong foundation in English grammar, vocabulary, and simple conversation skills with SPECTRUM's Basic English course. Perfect for beginners looking to start their English learning journey." />
         <meta name="keywords" content="basic English, beginner English course, English grammar, vocabulary building, English for beginners, SPECTRUM education" />
         <link rel="canonical" href={getCanonicalUrl("/courses/pyramid/english/basic")} />
+        <style type="text/css">{`
+          .english-courses.spoken-english-page .course-benefits li::before {
+            color: #f8931f !important;
+          }
+        `}</style>
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -905,7 +1125,7 @@ const BasicEnglishPage = () => {
             <div className="col-lg-5 col-md-12">
               <div className="course-image">
                 <img 
-                  src="/images/basic.webp" 
+                  src="/images/banner/english.jpeg" 
                   alt="SPECTRUM's Basic English Course for Beginners" 
                   className="img-fluid rounded shadow"
                   onError={(e) => {
@@ -918,7 +1138,7 @@ const BasicEnglishPage = () => {
           </div>
         </div>
         
-        <div className="section course-curriculum">
+        <div className="section course-curriculum" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
           <h2>Course <span className="text-primary">Curriculum</span></h2>
           <div className="curriculum-accordion">
             <div className="accordion" id="basicEnglishAccordion">
@@ -1011,18 +1231,18 @@ const BasicEnglishPage = () => {
 
 // Advanced English page component
 const AdvancedEnglishPage = () => {
-  useEffect(() => {
-    // Initialize Bootstrap accordions
-    initializeAccordions();
-  }, []);
-
   return (
-    <div className="advanced-english">
+    <div className="advanced-english spoken-english-page">
       <Helmet>
         <title>Advanced English Course | SPECTRUM Education</title>
         <meta name="description" content="Take your English to the next level with SPECTRUM's Advanced English course. Focus on complex grammar, extensive vocabulary, and sophisticated communication skills for professional settings." />
         <meta name="keywords" content="advanced English course, fluent English speaking, English mastery, professional English, English proficiency" />
         <link rel="canonical" href={getCanonicalUrl("/courses/pyramid/english/advanced")} />
+        <style type="text/css">{`
+          .advanced-english.spoken-english-page .course-benefits li::before {
+            color: #f8931f !important;
+          }
+        `}</style>
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -1063,7 +1283,7 @@ const AdvancedEnglishPage = () => {
             <div className="col-lg-5 col-md-12">
               <div className="course-image">
                 <img 
-                  src="/images/advanced.webp" 
+                  src="/images/banner/english.jpeg" 
                   alt="SPECTRUM's Advanced English Course for Professional Communication" 
                   className="img-fluid rounded shadow"
                   onError={(e) => {
@@ -1076,7 +1296,7 @@ const AdvancedEnglishPage = () => {
           </div>
         </div>
         
-        <div className="section course-curriculum">
+        <div className="section course-curriculum" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
           <h2>Course <span className="text-primary">Curriculum</span></h2>
           <div className="curriculum-accordion">
             <div className="accordion" id="advancedEnglishAccordion">
@@ -1175,12 +1395,17 @@ const PracticalEnglishPage = () => {
   }, []);
 
   return (
-    <div className="practical-english">
+    <div className="practical-english spoken-english-page">
       <Helmet>
         <title>Practical English Course | SPECTRUM Education</title>
         <meta name="description" content="Apply your English skills in real-world scenarios. Gain confidence through debates, group discussions, presentations, and interactive sessions with our Practical English program." />
         <meta name="keywords" content="practical English course, English speaking practice, conversation skills, public speaking, English confidence" />
         <link rel="canonical" href={getCanonicalUrl("/courses/pyramid/english/practical")} />
+        <style type="text/css">{`
+          .practical-english.spoken-english-page .course-benefits li::before {
+            color: #f8931f !important;
+          }
+        `}</style>
       </Helmet>
       <div className="container">
         <Breadcrumbs 
@@ -1221,7 +1446,7 @@ const PracticalEnglishPage = () => {
             <div className="col-lg-5 col-md-12">
               <div className="course-image">
                 <img 
-                  src="/images/practical.webp" 
+                  src="/images/banner/english.jpeg" 
                   alt="SPECTRUM's Practical English Course for Real-World Applications" 
                   className="img-fluid rounded shadow"
                   onError={(e) => {
@@ -1234,7 +1459,7 @@ const PracticalEnglishPage = () => {
           </div>
         </div>
         
-        <div className="section course-curriculum">
+        <div className="section course-curriculum" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
           <h2>Course <span className="text-primary">Curriculum</span></h2>
           <div className="curriculum-accordion">
             <div className="accordion" id="practicalEnglishAccordion">
@@ -1337,7 +1562,7 @@ const FoundationProgramPage = () => {
   }, []);
 
   return (
-    <div className="foundation-program">
+    <div className="foundation-program pyramid-page">
       <Helmet>
         <title>Foundation Program | SPECTRUM Education</title>
         <meta name="description" content="Build a strong academic foundation with SPECTRUM's Foundation Program. Comprehensive coaching for students in classes 6-12 covering Mathematics, Physics, Chemistry, and Biology." />
@@ -1385,13 +1610,13 @@ const FoundationProgramPage = () => {
             </div>
             <div className="col-lg-5 col-md-12">
               <div className="course-image shadow">
-                <img src="/images/foundation.jpg" alt="Foundation Program" className="img-fluid rounded" />
+                <img src="/images/banner/Foundation.png" alt="Foundation Program" className="img-fluid rounded" />
               </div>
             </div>
           </div>
         </div>
         
-        <div className="section curriculum">
+        <div className="section curriculum" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
           <h2>Program <span className="text-primary">Curriculum</span></h2>
           <p className="section-intro mb-4">Our curriculum is designed to align with school syllabi while providing additional depth and practice to master each concept.</p>
           
@@ -1527,7 +1752,7 @@ const FoundationProgramPage = () => {
           </div>
         </div>
         
-        <div className="section cta-section">
+        {/* <div className="section cta-section">
           <div className="cta-content">
             <h2>Enroll in Our Foundation Program Today</h2>
             <p>Build a strong academic foundation and set yourself up for future success</p>
@@ -1539,7 +1764,7 @@ const FoundationProgramPage = () => {
               />
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
@@ -1553,7 +1778,7 @@ const PowerProgramPage = () => {
   }, []);
 
   return (
-    <div className="power-program">
+    <div className="power-program pyramid-page">
       <Helmet>
         <title>Power Program | SPECTRUM Education</title>
         <meta name="description" content="Accelerate your academic growth with SPECTRUM's Power Program. Intensive coaching for students in classes 10-12 looking to excel in challenging competitive exams." />
@@ -1599,13 +1824,13 @@ const PowerProgramPage = () => {
             </div>
             <div className="col-lg-5 col-md-12">
               <div className="course-image shadow">
-                <img src="/images/power-program.jpg" alt="Power Program" className="img-fluid rounded" />
+                <img src="/images/banner/power.png" alt="Power Program" className="img-fluid rounded" />
               </div>
             </div>
           </div>
         </div>
         
-        <div className="section curriculum">
+        <div className="section curriculum" style={{ backgroundColor: "transparent", boxShadow: "none" }}>
           <h2>Program <span className="text-primary">Curriculum</span></h2>
           <p className="section-intro mb-4">Our curriculum is designed to cover advanced topics that go beyond regular school syllabi, with a focus on developing higher-order thinking skills.</p>
           
@@ -1741,7 +1966,7 @@ const PowerProgramPage = () => {
           </div>
         </div>
         
-        <div className="section cta-section">
+        {/* <div className="section cta-section">
           <div className="cta-content">
             <h2>Join Our Power Program Today</h2>
             <p>Accelerate your academic journey and prepare for competitive excellence</p>
@@ -1753,7 +1978,7 @@ const PowerProgramPage = () => {
               />
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
@@ -2050,12 +2275,12 @@ const PyramidPage = () => {
           <h2>Calligraphy <span className="text-black">&amp;</span> Handwriting <span className="text-black">Courses</span></h2>
           <div className="row">
             <div className="col-md-6">
-              <div className="course-card">
-                <div className="course-img">
+              <div className="course-card mb-0">
+                {/* <div className="course-img">
                   <img src="/images/handwriting.webp" alt="SPECTRUM's Handwriting Improvement Classes in Multiple Languages" />
-                </div>
+                </div> */}
                 <div className="course-content">
-                  <h3>Handwriting Classes</h3>
+                  <h3 className='text-center py-2'>Handwriting Classes</h3>
                   <p>Focused on improving neatness, speed, and letter formation</p>
                   <div className="course-details">
                     <p><strong>Styles:</strong> Cursive, Print, Calligraphy</p>
@@ -2070,12 +2295,12 @@ const PyramidPage = () => {
               </div>
             </div>
             <div className="col-md-6">
-              <div className="course-card">
-                <div className="course-img">
+              <div className="course-card mb-0">
+                {/* <div className="course-img">
                   <img src="/images/calligraphy.webp" alt="SPECTRUM's Professional Calligraphy Training for All Levels" />
-                </div>
+                </div> */}
                 <div className="course-content">
-                  <h3>Calligraphy Classes</h3>
+                  <h3 className='text-center py-2'>Calligraphy Classes</h3>
                   <p>Learn strokes, ink control, and layout design</p>
                   <div className="course-details">
                     <p><strong>Tools:</strong> Dip pens, brushes, markers</p>

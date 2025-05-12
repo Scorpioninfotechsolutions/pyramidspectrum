@@ -24,62 +24,96 @@ const AboutPage: React.FC = () => {
         />
         
         <div className="page-header">
-          <h1>About Spectrum</h1>
+          <h1>About Pyramid Spectrum</h1>
           <p className="text-muted mb-0">
-            <b style={{ color: '#2a50a2' }}>Spectrum</b> is the academic wing of <b  style={{ color: '#f8931f' }}>Pyramid Academy</b>, offering focused coaching for NEET, IIT-JEE, and Board exams.
+            Empowering Students for NEET | JEE | Board Exams | Spoken English | Communication Skills.
           </p>
         </div>
         
-        <div className="section about-overview">
-          <div className="row align-items-center">
+        <div className="section about-overview mt-5">
+          <div className="row">
             <div className="col-lg-6 col-md-12 mb-4 mb-lg-0">
-              <h2 className="text-end">
-                <span style={{ color: '#000' }}>Our</span> <span>Story</span>
-              </h2>
-              <p className="text-justify">
-                <b style={{ color: '#2a50a2' }}>Spectrum</b> by <b  style={{ color: '#2a50a2' }}>Pyramid Academy</b> was established in 2006 and has become a premier training institute 
-                in Vellore and Katpadi. With over <strong>12+ years of experience</strong> and having trained more than
-                {' '}<strong>10,000+ students</strong>, we specialize in offering programs that foster communication, 
-                academic achievement, and self-confidence.
-              </p>
-              <p className="text-justify">
-                Our journey has been defined by our commitment to empowering individuals through skill-based education, 
-                focusing on fluency in English and academic performance in core subjects like Maths, Physics, Chemistry, 
-                and Biology.
-              </p>
+              <div className="about-card">
+                <h2 className="text-center mb-3">
+                  <span style={{ color: '#000' }}>Our</span> <span>Story</span>
+                </h2>
+                <p className="text-justify">
+                Established in 2006, <b style={{ color: '#2a50a2' }}>Spectrum</b> is the academic wing of <b  style={{ color: '#f8931f' }}>Pyramid Academy</b> has 
+                  evolved into a premier institute in Vellore and Katpadi. With <strong>12+ years of expertise</strong> and 
+                  <strong> 10,000+ successful students</strong>, we've built our reputation on excellence in communication and 
+                  academic skill development.
+                </p>
+              </div>
             </div>
             <div className="col-lg-6 col-md-12">
-              <div className="image-container">
-                <img src="/images/story.webp" alt="Spectrum by Pyramid Academy Campus" className="img-fluid rounded" />
+              <div className="vision-card">
+                <h2 className="text-center mb-3">
+                  <span style={{ color: '#000' }}>Our</span> <span>Vision</span>
+                </h2>
+                <p className="text-justify">
+                  We aim to empower students through comprehensive skill-based education in English fluency and core academic subjects. 
+                  Our vision is to create an environment where students develop both academic excellence and essential life skills, 
+                  preparing them for success in education and beyond.
+                </p>
               </div>
             </div>
           </div>
         </div>
         
-        <div className="section mission-vision">
-          <div className="row align-items-center">
-            <div className="col-lg-6 col-md-12">
-              <div className="image-container">
-                <img src="/images/vision.webp" alt="Spectrum Vision" className="img-fluid rounded" />
+        <div className="section why-pyramid-spectrum">
+          <h2 className="text-center">
+            <span style={{ color: '#000' }}>Why</span> Choose Pyramid Spectrum?
+          </h2>
+          <div className="row">
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-star"></i>
+                </div>
+                <h3>You Dream. We Coach. You Achieve.</h3>
+                <p className="mb-0">We're committed to turning your academic dreams into reality</p>
               </div>
             </div>
-            <div className="col-lg-6 col-md-12 mb-4 mb-lg-0">
-              <h2 className="text-left">
-                <span style={{ color: '#000' }}>Our</span> <span>Vision</span>
-              </h2>
-              <p className="text-justify">
-                To empower individuals through skill-based education, focusing on fluency in English and academic 
-                performance in core subjects like Maths, Physics, Chemistry, and Biology.
-              </p>
-              <p className="text-justify">
-                We strive to create an environment where students can develop both academic excellence and 
-                essential life skills, preparing them for success in their educational journey and beyond.
-              </p>
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-user-friends"></i>
+                </div>
+                <h3>Personalized Attention</h3>
+                <p className="mb-0">Individual focus that brings out your best academic performance</p>
+              </div>
+            </div>
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Supportive Mentors</h3>
+                <p className="mb-0">Our educators believe in your potential to succeed</p>
+              </div>
+            </div>
+            <div className="col-md-6 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-arrow-up"></i>
+                </div>
+                <h3>Failures Become Stepping Stones</h3>
+                <p className="mb-0">We help turn challenges into opportunities for growth</p>
+              </div>
+            </div>
+            <div className="col-md-6 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-trophy"></i>
+                </div>
+                <h3>Confidence + Concept = Success</h3>
+                <p className="mb-0">We build both knowledge and self-belief for lasting achievement</p>
+              </div>
             </div>
           </div>
         </div>
         
-        <div className="section why-spectrum">
+        {/* <div className="section why-spectrum">
           <h2 className="text-center">
             <span style={{ color: '#000' }}>Why</span> Choose Us?
           </h2>
@@ -127,6 +161,76 @@ const AboutPage: React.FC = () => {
                 </div>
                 <h3>Flexible Scheduling</h3>
                 <p className="mb-0">Convenient batch timings to accommodate various student needs and schedules</p>
+              </div>
+            </div>
+          </div>
+        </div> */}
+        
+        <div className="section parents-partner">
+          <h2 className="text-center">
+            <span style={{ color: '#000' }}>Parents'</span> Trusted Partner
+          </h2>
+          <div className="row">
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-chart-bar"></i>
+                </div>
+                <h3>Real-time Progress Updates</h3>
+                <p className="mb-0">Regular feedback on your child's academic development</p>
+              </div>
+            </div>
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-comments"></i>
+                </div>
+                <h3>Regular PTMs and Feedback</h3>
+                <p className="mb-0">Consistent communication through parent-teacher meetings</p>
+              </div>
+            </div>
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-brain"></i>
+                </div>
+                <h3>Building Thinkers, Not Just Toppers</h3>
+                <p className="mb-0">Focus on developing critical thinking and problem-solving abilities</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="section success-journey">
+          <h2 className="text-center">
+            <span style={{ color: '#000' }}>Success</span> is a Journey
+          </h2>
+          <div className="row">
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-bullseye"></i>
+                </div>
+                <h3>Smart Goals and Consistent Growth</h3>
+                <p className="mb-0">Setting achievable targets and building steady progress</p>
+              </div>
+            </div>
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-award"></i>
+                </div>
+                <h3>Celebrate Small Wins</h3>
+                <p className="mb-0">Recognizing and rewarding every step forward in the learning journey</p>
+              </div>
+            </div>
+            <div className="col-md-4 mb-3">
+              <div className="feature-item">
+                <div className="feature-icon">
+                  <i className="fas fa-lightbulb"></i>
+                </div>
+                <h3>Motivation and Mindset Training</h3>
+                <p className="mb-0">Developing the right attitude for long-term academic success</p>
               </div>
             </div>
           </div>

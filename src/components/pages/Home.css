@@ -560,6 +560,24 @@ html body .home-page .course-option .btn-outline-primary:hover {
   box-shadow: none;
 }
 
+/* Override for Admissions section */
+.home-page .admissions-section.section {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Override for Parent's trusted partner section - imported from AboutPage */
+.home-page .parents-partner.section {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Override for Success is a journey section - imported from AboutPage */
+.home-page .success-journey.section {
+  background-color: transparent;
+  box-shadow: none;
+}
+
 .section-title {
   color: #2a50a2;
   font-size: 1.25rem;

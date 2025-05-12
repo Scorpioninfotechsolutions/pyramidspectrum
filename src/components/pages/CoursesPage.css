@@ -34,6 +34,21 @@ html body .all-courses h1 {
   color: #2a50a2;
 }
 
+/* Class for orange text in headings - for Pyramid */
+.pyramid-page .text-black {
+  color: #000;
+}
+.pyramid-page{
+  background: rgba(248, 147, 31, 0.1);
+}
+
+.pyramid-page .text-primary,
+.pyramid-page h2,
+.pyramid-page h3,
+.pyramid-page .text-blue {
+  color: #f8931f !important;
+}
+
 /* More specific selector for black text in headings */
 html body .courses-page h2 .text-black,
 html body .courses-home h2 .text-black,
@@ -184,6 +199,12 @@ html body .courses-page .page-header p {
   box-shadow: none;
 }
 
+/* Remove background white color and box-shadow from Smart Tuition section */
+.section.smart-tuition {
+  background-color: transparent;
+  box-shadow: none;
+}
+
 /* Academic Programs Section */
 .section.academic-programs {
   background-color: transparent;
@@ -220,8 +241,20 @@ html body .courses-page .page-header p {
   transition: all 0.3s ease;
 }
 
+/* Pyramid specific overrides for program icon */
+.pyramid-page .program-icon {
+  background-color: rgba(248, 147, 31, 0.1);
+  color: #f8931f;
+}
+
 .academic-program-card:hover .program-icon {
   background-color: #2a50a2;
+  color: #fff;
+}
+
+/* Pyramid specific overrides for hovering program icon */
+.pyramid-page .academic-program-card:hover .program-icon {
+  background-color: #f8931f;
   color: #fff;
 }
 
@@ -260,6 +293,11 @@ html body .courses-page .page-header p {
   left: 0;
   top: 2px;
   color: #2a50a2;
+}
+
+/* Pyramid specific override for check icons in lists */
+.pyramid-page .program-features li:before {
+  color: #f8931f;
 }
 
 /* Media queries for academic programs */
@@ -331,8 +369,20 @@ html body .courses-page .page-header p {
   transition: all 0.3s ease;
 }
 
+/* Pyramid specific overrides for course icon */
+.pyramid-page .pd-course-card .course-icon {
+  background-color: rgba(248, 147, 31, 0.1);
+  color: #f8931f;
+}
+
 .pd-course-card:hover .course-icon {
   background-color: #2a50a2;
+  color: #fff;
+}
+
+/* Pyramid specific overrides for hovering course icon */
+.pyramid-page .pd-course-card:hover .course-icon {
+  background-color: #f8931f;
   color: #fff;
 }
 
@@ -409,10 +459,30 @@ html body .courses-page .page-header p {
   background-color: rgba(255, 255, 255, 0.9);
 }
 
+/* Pyramid specific override for level box border */
+.pyramid-page .section.spoken-english .level-box {
+  border-top: 5px solid #f8931f;
+}
+
+/* Spoken English page override for level box border */
+.spoken-english-page .section.spoken-english .level-box {
+  border-top: 5px solid #f8931f;
+}
+
 /* 3. Add border-left to Program Features card */
 .section.spoken-english .feature-list {
   border-left: 5px solid #2a50a2;
   background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Pyramid specific override for feature list border */
+.pyramid-page .section.spoken-english .feature-list {
+  border-left: 5px solid #f8931f;
+}
+
+/* Spoken English page override for feature list border */
+.spoken-english-page .section.spoken-english .feature-list {
+  border-left: 5px solid #f8931f;
 }
 
 /* Make the feature-cta have a semi-transparent background as well */
@@ -567,6 +637,43 @@ html body .courses-page .course-category-card h3 {
   left: 0;
   top: 2px;
   color: #2a50a2;
+}
+
+/* Pyramid specific override for check icons in lists */
+.pyramid-page .course-features li:before {
+  color: #f8931f;
+}
+
+/* Spoken English page override for check icons in lists */
+.spoken-english-page .course-features li:before {
+  color: #f8931f;
+}
+
+.pyramid-page .section .accordion-button,
+.pyramid-page .section .accordion-button:not(.collapsed) {
+  color: #f8931f;
+}
+
+.pyramid-page .accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(248, 147, 31, 0.25);
+}
+
+.pyramid-page .section.cta-section {
+  background-color: #fff6e8;
+}
+
+/* Ensure buttons remain unchanged in Pyramid page */
+.pyramid-page .btn-primary,
+.pyramid-page .btn-outline-primary {
+  /* Keep button colors unchanged as requested */
+  background-color: #2a50a2;
+  border-color: #2a50a2;
+}
+
+.pyramid-page .btn-primary:hover,
+.pyramid-page .btn-outline-primary:hover {
+  background-color: #2a3070;
+  border-color: #2a3070;
 }
 
 html body .courses-page .btn-outline-primary {
@@ -752,6 +859,16 @@ html body .courses-page .feature-item h3 {
   color: #2a50a2;
 }
 
+/* Pyramid specific override for feature list icons */
+.pyramid-page .feature-list li:before {
+  color: #f8931f;
+}
+
+/* Spoken English page override for feature list icons */
+.spoken-english-page .feature-list li:before {
+  color: #f8931f;
+}
+
 /* Modules list */
 .modules-list {
   background: white;
@@ -790,6 +907,16 @@ html body .courses-page .feature-item h3 {
   left: 0;
   top: 2px;
   color: #2a50a2;
+}
+
+/* Pyramid specific override for feature list icons */
+.pyramid-page .modules-list li:before {
+  color: #f8931f;
+}
+
+/* Spoken English page override for feature list icons */
+.spoken-english-page .modules-list li:before {
+  color: #f8931f;
 }
 
 /* Audience box */
@@ -974,6 +1101,18 @@ html body .courses-page .feature-item h3 {
   font-size: 1.75rem;
   color: #2a50a2;
   margin-bottom: 1rem;
+}
+
+/* Pyramid specific override for level icon color */
+.pyramid-page .level-icon,
+.pyramid-page .level-icon i {
+  color: #f8931f;
+}
+
+/* Spoken English page override for level icon color */
+.spoken-english-page .level-icon,
+.spoken-english-page .level-icon i {
+  color: #f8931f;
 }
 
 .courses-page .text-primary {
@@ -1555,11 +1694,25 @@ html body .courses-page .course-tiles {
   padding: 1.5rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
+  border-top: 5px solid transparent;
 }
 
 .feature-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
+  border-top: 5px solid #2a50a2;
+}
+
+/* Spoken English page override for feature card hover */
+.spoken-english-page .feature-card:hover {
+  border-top: 5px solid #f8931f;
+  box-shadow: 0 8px 15px rgba(248, 147, 31, 0.2);
+}
+
+/* Pyramid page override for feature card hover */
+.pyramid-page .feature-card:hover {
+  border-top: 5px solid #f8931f;
+  box-shadow: 0 8px 15px rgba(248, 147, 31, 0.2);
 }
 
 .feature-icon {
@@ -1636,17 +1789,19 @@ html body .courses-page .course-tiles {
 }
 
 .accordion-button {
-  color: #2a50a2;
+  color: #f18f20 !important;
   font-weight: 600;
 }
 
 .accordion-button:not(.collapsed) {
-  background-color: rgba(42, 80, 162, 0.1);
-  color: #2a50a2;
+  background-color: #f18f20;
+  color: white !important;
 }
 
 .accordion-button:focus {
   box-shadow: 0 0 0 0.25rem rgba(42, 80, 162, 0.25);
+  background-color: #f18f20;
+  color: white !important;
 }
 
 .module-topics {
@@ -1737,11 +1892,23 @@ html body .courses-page .course-tiles {
   height: 100%;
   transition: all 0.3s ease;
   margin-bottom: 2rem;
+  border-top: 5px solid transparent;
 }
 
 .category-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Add specific hover styles for spectrum and pyramid cards */
+.spectrum-card:hover {
+  border-top: 5px solid #2a50a2;
+  box-shadow: 0 8px 25px rgba(42, 80, 162, 0.1);
+}
+
+.pyramid-card:hover {
+  border-top: 5px solid #f8931f;
+  box-shadow: 0 8px 25px rgba(248, 147, 31, 0.1);
 }
 
 .category-header {
@@ -1938,10 +2105,27 @@ html body .courses-page .course-tiles {
   background-color: rgba(255, 255, 255, 0.5);
 }
 
+/* Pyramid specific override for feature box hover */
+.pyramid-page .feature-box:hover {
+  border-top: 5px solid #f8931f;
+  box-shadow: 0 5px 15px rgba(248, 147, 31, 0.2);
+}
+
+/* Spoken English page override for feature box hover */
+.spoken-english-page .feature-box:hover {
+  border-top: 5px solid #f8931f;
+  box-shadow: 0 5px 15px rgba(248, 147, 31, 0.2);
+}
+
 .feature-icon {
   margin-bottom: 1rem;
   font-size: 1.75rem;
   color: #2a50a2;
+}
+
+/* Pyramid specific override for feature icon */
+.pyramid-page .feature-icon {
+  color: #f8931f;
 }
 
 .feature-box h3 {
@@ -1995,12 +2179,134 @@ html body .courses-page .course-tiles {
 }
 
 .testimonial-author p {
-  font-size: 14px;
-  color: #777;
-  margin-top: 5px;
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: 0;
 }
 
-/* CTA Section */
+/* Importance of Spoken English Section */
+.importance-english {
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.importance-english h2 {
+  margin-bottom: 1.5rem;
+}
+
+.importance-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem;
+  transition: all 0.3s ease;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  border-left: 5px solid #2a50a2;
+}
+
+/* Pyramid specific override for importance card */
+.pyramid-page .importance-card {
+  border-left: 5px solid #f8931f;
+}
+
+.importance-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.importance-number {
+  width: 45px;
+  height: 45px;
+  background-color: #2a50a2;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Pyramid specific override for importance number */
+.pyramid-page .importance-number {
+  background-color: #f8931f;
+}
+
+.importance-content {
+  flex-grow: 1;
+}
+
+.importance-content h3 {
+  color: #2a50a2;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* Pyramid specific override for importance content heading */
+.pyramid-page .importance-content h3 {
+  color: #f8931f;
+}
+
+.importance-content p {
+  color: #4a4a4a;
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+
+.importance-icon {
+  width: 45px;
+  height: 45px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #2a50a2;
+  flex-shrink: 0;
+}
+
+/* Pyramid specific override for importance icon */
+.pyramid-page .importance-icon {
+  color: #f8931f;
+}
+
+.importance-contact-btn {
+  padding: 2rem;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  border-left: 5px solid #2a50a2;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pyramid specific override for importance contact button */
+.pyramid-page .importance-contact-btn {
+  border-left: 5px solid #f8931f;
+}
+
+.importance-contact-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.importance-contact-btn h3 {
+  color: #2a50a2;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Pyramid specific override for importance contact button heading */
+.pyramid-page .importance-contact-btn h3 {
+  color: #f8931f;
+}
+
 .cta-section {
   background-color: #f5f9ff;
   border-radius: 8px;
@@ -2083,4 +2389,231 @@ html body .courses-page .course-tiles {
   .spectrum-page .course-highlight-card {
     margin-bottom: 20px;
   }
+}
+
+@media (max-width: 991px) {
+  .importance-card {
+    padding: 1.25rem;
+  }
+  
+  .importance-number {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+  
+  .importance-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .importance-content h3 {
+    font-size: 0.9rem;
+  }
+  
+  .importance-content p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .importance-card {
+    padding: 1rem;
+  }
+  
+  .importance-number {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+  
+  .importance-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+}
+
+/* Pyramid specific override for check icons in lists */
+.pyramid-page .course-features li:before,
+.pyramid-page .category-features li:before,
+.pyramid-page .program-features li:before,
+.pyramid-page .module-topics li:before,
+.pyramid-page .curriculum-list li:before,
+.pyramid-page .modules-list li:before,
+.pyramid-page .course-benefits li::before {
+  color: #f8931f;
+}
+
+/* Additional Pyramid page color overrides */
+.spoken-english-page {
+  background: rgba(248, 147, 31, 0.1);
+}
+
+.spoken-english-page .text-primary,
+.spoken-english-page h2,
+.spoken-english-page h3,
+.spoken-english-page .text-blue {
+  color: #f8931f !important;
+}
+
+.spoken-english-page .program-icon {
+  background-color: rgba(248, 147, 31, 0.1);
+  color: #f8931f;
+}
+
+.spoken-english-page .academic-program-card:hover .program-icon {
+  background-color: #f8931f;
+  color: #fff;
+}
+
+.spoken-english-page .program-features li:before {
+  color: #f8931f;
+}
+
+.spoken-english-page .feature-icon {
+  color: #f8931f;
+}
+
+.spoken-english-page .importance-card {
+  border-left: 5px solid #f8931f;
+}
+
+.spoken-english-page .importance-number {
+  background-color: #f8931f;
+}
+
+.spoken-english-page .importance-content h3 {
+  color: #f8931f;
+}
+
+.spoken-english-page .importance-icon {
+  color: #f8931f;
+}
+
+.spoken-english-page .importance-contact-btn {
+  border-left: 5px solid #f8931f;
+}
+
+.spoken-english-page .importance-contact-btn h3 {
+  color: #f8931f;
+}
+
+.spoken-english-page .course-features li:before,
+.spoken-english-page .category-features li:before,
+.spoken-english-page .program-features li:before,
+.spoken-english-page .module-topics li:before,
+.spoken-english-page .curriculum-list li:before,
+.spoken-english-page .modules-list li:before {
+  color: #f8931f;
+}
+
+.spoken-english-page .feature-box:hover {
+  border-top: 5px solid #f8931f;
+  box-shadow: 0 5px 15px rgba(248, 147, 31, 0.2);
+}
+
+.spoken-english-page .pd-course-card .course-icon {
+  background-color: rgba(248, 147, 31, 0.1);
+  color: #f8931f;
+}
+
+.spoken-english-page .pd-course-card:hover .course-icon {
+  background-color: #f8931f;
+  color: #fff;
+}
+
+.spoken-english-page .section .accordion-button,
+.spoken-english-page .section .accordion-button:not(.collapsed) {
+  color: #f8931f;
+}
+
+.spoken-english-page .accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(248, 147, 31, 0.25);
+}
+
+.spoken-english-page .section.cta-section {
+  background-color: rgba(248, 147, 31, 0.1);
+}
+
+.spoken-english-page .course-features li:before {
+  color: #f8931f;
+}
+
+/* Additional overrides for Spoken English page elements */
+.spoken-english-page .course-level-icon {
+  background-color: rgba(248, 147, 31, 0.1);
+}
+
+.spoken-english-page .course-level-icon i {
+  color: #f8931f;
+}
+
+.spoken-english-page .english-course-card {
+  border-top: 4px solid #f8931f;
+}
+
+.spoken-english-page .english-course-card h3 {
+  color: #f8931f;
+}
+
+.spoken-english-page .course-highlights ul li::before {
+  color: #f8931f;
+}
+
+.spoken-english-page .feature-card .feature-icon {
+  color: #f8931f;
+}
+
+/* Override button styles but keep original colors as mentioned in pyramid page comment */
+.spoken-english-page .btn-primary,
+.spoken-english-page .btn-outline-primary {
+  /* Keep button colors unchanged as requested for Pyramid page */
+  background-color: #2a50a2;
+  border-color: #2a50a2;
+}
+
+.spoken-english-page .btn-primary:hover,
+.spoken-english-page .btn-outline-primary:hover {
+  background-color: #2a3070;
+  border-color: #2a3070;
+}
+
+.spoken-english-page .btn-outline-primary {
+  color: #2a50a2;
+  border-color: #2a50a2;
+}
+
+/* Add rule for feature-card feature-icon in pyramid-page class */
+.pyramid-page .feature-card .feature-icon {
+  color: #f8931f;
+}
+
+/* Pyramid specific override for check icons in lists */
+.pyramid-page .course-features li:before,
+.pyramid-page .category-features li:before,
+.pyramid-page .program-features li:before,
+.pyramid-page .module-topics li:before,
+.pyramid-page .curriculum-list li:before,
+.pyramid-page .modules-list li:before,
+.pyramid-page .course-benefits li::before {
+  color: #f8931f;
+}
+
+.pyramid-page .course-benefits li::before {
+  color: #f8931f;
+}
+
+/* Ensure orange bullets for course-benefits lists in English course pages */
+.spoken-english-page .course-benefits li::before {
+  content: "\f058";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #f8931f !important;
 } 

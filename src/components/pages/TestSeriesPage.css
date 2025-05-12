@@ -126,6 +126,12 @@ html body .test-series-page .page-header p {
   box-shadow: none !important;
 }
 
+/* Remove background and box-shadow for transparent sections */
+.bg-transparent {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
 html body .test-series-page .section h2 {
   color: #2a50a2;
   font-size: 1.25rem;

@@ -122,26 +122,54 @@ const TestSeriesHome = () => {
           </div>
         </div>
         
-        <div className="section concept-clarity">
-          <div className="row align-items-center g-4">
-            <div className="col-md-6">
-              <img src="/images/test.webp" alt="Test Series Environment" className="img-fluid rounded" />
-            </div>
-            <div className="col-md-6">
-              <div className="clarity-content">
+        <div className="section concept-clarity bg-transparent">
+          <div className="row g-4">
+            <div className="col-12">
+              <div className="clarity-content text-center">
                 <h2><span className="text-black">Achieve</span> Concept Clarity</h2>
-                <p>Our test series is designed to provide more than just practice - it's built to enhance your conceptual understanding and problem-solving abilities.</p>
-                <div className="course-features mt-auto mb-3">
-                  <ul className="mb-4">
-                    <li>Regular Test Series to establish consistent study habits</li>
-                    <li>Assignments & Discussions to deepen knowledge</li>
-                    <li>Performance Assessments to track improvement</li>
-                    <li>Flexible Timings to accommodate your schedule</li>
-                    <li>Doubt Solving Sessions for immediate clarification</li>
-                  </ul>
-                </div>
+                <p className="section-intro">Our test series is designed to provide more than just practice - it's built to enhance your conceptual understanding and problem-solving abilities.</p>
               </div>
             </div>
+          </div>
+          
+          <div className="row g-4 mt-4">
+            <div className="col-md-4">
+              <div className="feature-item h-100">
+                <div className="feature-icon mb-3">
+                  <i className="fas fa-calendar-check"></i>
+                </div>
+                <h3>Regular Testing</h3>
+                <p>Consistent test scheduling that helps maintain your study momentum and builds exam temperament</p>
+              </div>
+            </div>
+            
+            <div className="col-md-4">
+              <div className="feature-item h-100">
+                <div className="feature-icon mb-3">
+                  <i className="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Interactive Learning</h3>
+                <p>Assignments and discussions that deepen your understanding of core concepts and solve doubts</p>
+              </div>
+            </div>
+            
+            <div className="col-md-4">
+              <div className="feature-item h-100">
+                <div className="feature-icon mb-3">
+                  <i className="fas fa-analytics"></i>
+                </div>
+                <h3>Performance Insights</h3>
+                <p>Detailed analysis of your strengths and improvement areas to optimize your study plan</p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="text-center mt-4">
+            <AnimatedButton 
+              text="Join Our Test Series"
+              href="/course-registration"
+              className="test-series-enroll-btn"
+            />
           </div>
         </div>
         

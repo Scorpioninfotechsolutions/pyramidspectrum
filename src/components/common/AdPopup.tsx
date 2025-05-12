@@ -72,16 +72,6 @@ const AdPopupWrapper: React.FC = () => {
         onClose: () => handlePopupCloseRef.current(0)
       },
       {
-          id: 'learn-english',
-          imageUrl: '/images/ad-3.jpeg', 
-          altText: 'No English No Future - Pyramid Academy',
-          title: 'Speak English. Shape Your Future.',
-          description: 'Join Pyramid Academy – Learn to speak English confidently. Limited seats only!',
-          registerLink: '/course-registration',
-          timing: 20000, // 20 seconds
-          onClose: () => handlePopupCloseRef.current(1)      
-      },
-      {
           id: 'english-popup',
           imageUrl: "/images/ad-2.webp",
           altText: "Spoken English - Free Enrollment",
@@ -89,7 +79,7 @@ const AdPopupWrapper: React.FC = () => {
           description: "New Batches Starting Soon – Speak Fluently, Communicate Fearlessly!",
           registerLink: "/course-registration",
           timing: 20000, // 20 seconds
-          onClose: () => handlePopupCloseRef.current(2)
+          onClose: () => handlePopupCloseRef.current(1)
         }
     ];
     return configs;

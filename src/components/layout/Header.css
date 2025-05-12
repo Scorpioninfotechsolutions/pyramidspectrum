@@ -487,32 +487,82 @@
     padding: 8px 10px;
   }
   
+  /* ====== SUBMENU DROPDOWN STYLING - MOBILE ====== */
+  /* Base state for all submenu dropdowns - collapsed */
   .submenu-dropdown {
     position: relative;
     top: auto;
     left: auto;
     width: 100%;
     box-shadow: none;
-    padding: 0 0 0 20px;
+    padding: 0;
+    margin: 0;
     max-height: 0;
     overflow: hidden;
     opacity: 1;
     visibility: visible;
     transition: all 0.3s ease;
     background-color: transparent;
-    transform: none; /* Reset transform for mobile */
+    transform: none;
+    border-left: 0;
   }
   
-  .submenu-item.active .submenu-dropdown {
+  /* Expanded state applied only when active class is present */
+  .submenu-item.active > .submenu-dropdown {
     max-height: 500px;
     padding: 5px 0 5px 20px;
     border-left: 2px solid #ff8800;
-    margin: 5px 0 5px 10px; /* Add horizontal gap on mobile with margin */
+    margin: 5px 0 5px 10px;
+    transition: all 0.3s ease;
   }
   
+  /* Ensure nested active dropdowns maintain styling */
+  .submenu-item.active > .submenu-dropdown .submenu-item.active > .submenu-dropdown {
+    max-height: 500px;
+    padding: 5px 0 5px 20px;
+    border-left: 2px solid #ff8800;
+    margin: 5px 0;
+  }
+  
+  /* Ensure non-active dropdowns have no space */
+  .submenu-item:not(.active) > .submenu-dropdown,
+  .submenu-dropdown .submenu-item:not(.active) > .submenu-dropdown {
+    max-height: 0;
+    padding: 0;
+    margin: 0;
+    border-left: 0;
+    overflow: hidden;
+  }
+  
+  /* Remove spacing between list items */
+  .submenu-dropdown > ul > li {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .submenu-dropdown > ul {
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Style for direct links (without dropdown) */
+  .submenu-dropdown > ul > li.menu-direct-link {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .submenu-dropdown > ul > li.menu-direct-link > a {
+    padding: 8px 10px;
+    display: block;
+  }
+  
+  /* Style for all submenu dropdown links */
   .submenu-dropdown ul li a {
     padding: 8px 10px;
+    display: block;
   }
+  
+  /* ====== SUBMENU DROPDOWN STYLING - END ====== */
   
   .has-submenu {
     position: relative;
@@ -671,6 +721,22 @@
     background-color: #2a3070;
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(42, 48, 112, 0.2);
+  }
+  
+  /* Prevent submenu from closing when clicking on child elements */
+  .submenu-dropdown .submenu-item,
+  .submenu-dropdown .submenu-item a {
+    position: relative; 
+    z-index: 5;
+  }
+  
+  /* Fix for chevron rotation in mobile submenu */
+  .submenu-item > a i.fas.fa-chevron-right {
+    transition: transform 0.3s ease;
+  }
+  
+  .submenu-item.active > a i.fas.fa-chevron-right {
+    transform: rotate(90deg);
   }
 }
 

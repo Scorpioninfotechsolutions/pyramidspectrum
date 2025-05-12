@@ -438,7 +438,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-1.webp" 
+                          src="/images/banner/banner-1.jpeg" 
                           alt="Spoken English" 
                           className="scholarship-slide-img" 
                         />
@@ -447,7 +447,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-5.webp" 
+                          src="/images/banner/banner-2.jpeg" 
                           alt="Foundation Program" 
                           className="scholarship-slide-img" 
                         />
@@ -456,7 +456,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-3.webp" 
+                          src="/images/banner/banner-3.jpeg" 
                           alt="Calligraphy" 
                           className="scholarship-slide-img" 
                         />
@@ -465,13 +465,13 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner-4.webp" 
+                          src="/images/banner/banner-4.jpeg" 
                           alt="NEET" 
                           className="scholarship-slide-img" 
                         />
                       </div>
                     </Carousel.Item>
-                    <Carousel.Item>
+                    {/* <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
                           src="/images/banner-2.webp" 
@@ -497,7 +497,7 @@ const Home: React.FC = () => {
                           className="scholarship-slide-img" 
                         />
                       </div>
-                    </Carousel.Item>
+                    </Carousel.Item> */}
                   </Carousel>
                 </div>
                 <div className="scholarship-carousel-indicators">
@@ -518,7 +518,7 @@ const Home: React.FC = () => {
                       className={scholarshipIndex === 3 ? 'active' : ''} 
                       onClick={() => setScholarshipIndex(3)}
                     ></li>
-                      <li 
+                      {/* <li 
                         className={scholarshipIndex === 4 ? 'active' : ''} 
                         onClick={() => setScholarshipIndex(4)}
                       ></li>
@@ -529,7 +529,7 @@ const Home: React.FC = () => {
                       <li 
                         className={scholarshipIndex === 6 ? 'active' : ''} 
                         onClick={() => setScholarshipIndex(6)}
-                      ></li>
+                      ></li> */}
                   </ul>
                 </div>
               </div>
@@ -898,6 +898,51 @@ const Home: React.FC = () => {
               <AnimatedButton 
                 text="Explore Online Courses" 
                 href="/courses"
+                className="explore-courses-animated-btn"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Admissions Open Section - Moved from AboutPage */}
+        <section className="section admissions-section">
+          <div className="container">
+            <h2 className="section-title">
+              <span className="normal-text">Admissions</span> <span className="spectrum-text">Open</span> <span className="normal-text">– Join Today!</span>
+            </h2>
+            <div className="row">
+              <div className="col-md-4 mb-3">
+                <div className="feature-card">
+                  <div className="feature-icon">
+                    <i className="fas fa-book-reader"></i>
+                  </div>
+                  <h3>Personalized Learning Plans</h3>
+                  <p>Custom study programs designed for your specific learning needs</p>
+                </div>
+              </div>
+              <div className="col-md-4 mb-3">
+                <div className="feature-card">
+                  <div className="feature-icon">
+                    <i className="fas fa-wallet"></i>
+                  </div>
+                  <h3>Affordable Fees & Flexible Batches</h3>
+                  <p>Reasonable pricing with convenient scheduling options</p>
+                </div>
+              </div>
+              <div className="col-md-4 mb-3">
+                <div className="feature-card">
+                  <div className="feature-icon">
+                    <i className="fas fa-user-check"></i>
+                  </div>
+                  <h3>Limited Seats Available</h3>
+                  <p>Enroll now to secure your spot in our focused learning environment</p>
+                </div>
+              </div>
+            </div>
+            <div className="text-center mt-4">
+              <AnimatedButton 
+                text="Register Now" 
+                href="/course-registration"
                 className="explore-courses-animated-btn"
               />
             </div>
