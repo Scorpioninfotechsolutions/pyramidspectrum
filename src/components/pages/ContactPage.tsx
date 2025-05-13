@@ -18,14 +18,14 @@ const locations = [
   {
     id: 'vellore',
     name: 'Vellore Branch',
-    address: "Officer's Line, City Centre, Opp. Voorhees School, Vellore",
+    address: "City Centre, Officer's Line (Opp. Voorhees School). Vellore - 632001",
     phone: '72006 55336',
     coordinates: [79.1325, 12.9165] // [longitude, latitude]
   },
   {
     id: 'katpadi',
     name: 'Katpadi Branch',
-    address: 'Jagannathan Nagar, Gandhi Nagar, Near Auxilium College, Vellore',
+    address: 'Jagannathan Nagar, Gandhinagar (Near Auxilium College). Vellore - 632006',
     phone: '72006 55336',
     coordinates: [79.1581, 12.9699] // [longitude, latitude]
   }
@@ -267,8 +267,9 @@ const ContactPage: React.FC = () => {
                     </div>
                     <div className="contact-text">
                       <h4>Vellore Branch</h4>
-                      <p>Officer's Line, City Centre</p>
-                      <p>Opp. Voorhees School, Vellore</p>
+                      <p>City Centre, Officer's Line</p>
+                      <p> (Opp. Voorhees School) </p>
+                      <p>Vellore - 632001</p>
                     </div>
                   </div>
                   
@@ -278,8 +279,9 @@ const ContactPage: React.FC = () => {
                     </div>
                     <div className="contact-text">
                       <h4>Katpadi Branch</h4>
-                      <p>Jagannathan Nagar, Gandhi Nagar</p>
-                      <p>Near Auxilium College, Vellore</p>
+                      <p>Jagannathan Nagar, Gandhinagar</p>
+                      <p>(Near Auxilium College)</p>
+                      <p>Vellore - 632006</p>
                     </div>
                   </div>
                   
@@ -330,8 +332,9 @@ const ContactPage: React.FC = () => {
                     </div>
                     <h3 className="text-center">Vellore Branch</h3>
                     <p className="address text-center">
-                      Officer's Line, City Centre<br />
-                      Opp. Voorhees School, Vellore
+                      City Centre, Officer's Line<br />
+                      (Opp. Voorhees School) <br />
+                      Vellore - 632001
                     </p>
                     <p className="phone text-center">
                       <i className="fas fa-phone-alt"></i> 72006 55336
@@ -349,8 +352,9 @@ const ContactPage: React.FC = () => {
                     </div>
                     <h3 className="text-center">Katpadi Branch</h3>
                     <p className="address text-center">
-                      Jagannathan Nagar, Gandhi Nagar<br />
-                      Near Auxilium College, Vellore
+                      Jagannathan Nagar, Gandhinagar<br />
+                      (Near Auxilium College) <br />
+                      Vellore - 632006
                     </p>
                     <p className="phone text-center">
                       <i className="fas fa-phone-alt"></i> 72006 55336

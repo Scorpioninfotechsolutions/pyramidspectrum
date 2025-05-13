@@ -800,7 +800,7 @@ const EnglishCoursePage = () => {
             <div className="col-lg-4 col-md-4 col-sm-12">
               <div className="english-course-card h-100 d-flex flex-column">
                 <div className="course-level-icon mb-3">
-                  <i className="fas fa-book-open text-primary"></i>
+                  <i className="fas fa-book-open text-primary icon-color"></i>
                 </div>
                 <h3>Basic English</h3>
                 <p>Our foundational program focuses on essential grammar rules, vocabulary building, and simple conversation skills. Perfect for beginners and those with limited exposure to English.</p>
@@ -825,7 +825,7 @@ const EnglishCoursePage = () => {
             <div className="col-lg-4 col-md-4 col-sm-12">
               <div className="english-course-card h-100 d-flex flex-column">
                 <div className="course-level-icon mb-3">
-                  <i className="fas fa-comments text-primary"></i>
+                  <i className="fas fa-comments text-primary icon-color"></i>
                 </div>
                 <h3>Advanced English</h3>
                 <p>Take your language skills to the next level with our advanced program focusing on fluency, complex grammar structures, and sophisticated vocabulary. Ideal for intermediate learners looking to improve significantly.</p>
@@ -850,7 +850,7 @@ const EnglishCoursePage = () => {
             <div className="col-lg-4 col-md-4 col-sm-12">
               <div className="english-course-card h-100 d-flex flex-column">
                 <div className="course-level-icon mb-3">
-                  <i className="fas fa-users text-primary"></i>
+                  <i className="fas fa-users text-primary icon-color"></i>
                 </div>
                 <h3>Practical English</h3>
                 <p>Our application-oriented program focuses on real-world English usage through group discussions, debates, and role-playing. Perfect for those who want to gain confidence in professional and social settings.</p>
@@ -882,91 +882,84 @@ const EnglishCoursePage = () => {
           <div className="row g-4">
             <div className="col-lg-6 col-md-6 mb-4">
               <div className="importance-card d-flex align-items-center">
-                <div className="importance-number">1</div>
+                <div className="importance-icon">
+                  <i className="fas fa-briefcase"></i>
+                </div>
                 <div className="importance-content ms-3">
                   <h3>CAREER ADVANTAGE</h3>
                   <p>Opens up better job and promotion opportunities</p>
                 </div>
-                <div className="importance-icon ms-auto">
-                  <i className="fas fa-briefcase"></i>
-                </div>
               </div>
             </div>
             
             <div className="col-lg-6 col-md-6 mb-4">
               <div className="importance-card d-flex align-items-center">
-                <div className="importance-number">2</div>
+                <div className="importance-icon">
+                  <i className="fas fa-globe"></i>
+                </div>
                 <div className="importance-content ms-3">
                   <h3>GLOBAL COMMUNICATION</h3>
                   <p>Helps you connect with people worldwide</p>
                 </div>
-                <div className="importance-icon ms-auto">
-                  <i className="fas fa-globe"></i>
-                </div>
               </div>
             </div>
             
             <div className="col-lg-6 col-md-6 mb-4">
               <div className="importance-card d-flex align-items-center">
-                <div className="importance-number">3</div>
+                <div className="importance-icon">
+                  <i className="fas fa-book-open"></i>
+                </div>
                 <div className="importance-content ms-3">
                   <h3>EDUCATION ACCESS</h3>
                   <p>Makes learning easier, especially in higher education</p>
                 </div>
-                <div className="importance-icon ms-auto">
-                  <i className="fas fa-book-open"></i>
-                </div>
               </div>
             </div>
             
             <div className="col-lg-6 col-md-6 mb-4">
               <div className="importance-card d-flex align-items-center">
-                <div className="importance-number">4</div>
+                <div className="importance-icon">
+                  <i className="fas fa-video"></i>
+                </div>
                 <div className="importance-content ms-3">
                   <h3>CONFIDENCE BOOST</h3>
                   <p>Improves public speaking and self-expression</p>
                 </div>
-                <div className="importance-icon ms-auto">
-                  <i className="fas fa-video"></i>
-                </div>
               </div>
             </div>
             
             <div className="col-lg-6 col-md-6 mb-4">
               <div className="importance-card d-flex align-items-center">
-                <div className="importance-number">5</div>
+                <div className="importance-icon">
+                  <i className="fas fa-plane"></i>
+                </div>
                 <div className="importance-content ms-3">
                   <h3>DIGITAL WORLD</h3>
                   <p>Unlocks access to online courses, videos, and information</p>
                 </div>
-                <div className="importance-icon ms-auto">
-                  <i className="fas fa-plane"></i>
-                </div>
               </div>
             </div>
             
             <div className="col-lg-6 col-md-6 mb-4">
               <div className="importance-card d-flex align-items-center">
-                <div className="importance-number">6</div>
+                <div className="importance-icon">
+                  <i className="fas fa-user-tie"></i>
+                </div>
                 <div className="importance-content ms-3">
                   <h3>TRAVEL EASE</h3>
                   <p>Makes international travel smoother and more enjoyable</p>
                 </div>
-                <div className="importance-icon ms-auto">
-                  <i className="fas fa-user-tie"></i>
-                </div>
               </div>
             </div>
             
             <div className="col-lg-6 col-md-6 mb-4">
               <div className="importance-card d-flex align-items-center">
-                <div className="importance-number">7</div>
+                <div className="importance-icon">
+                  <i className="fas fa-chart-line"></i>
+                </div>
                 <div className="importance-content ms-3">
                   <h3>PROFESSIONAL GROWTH</h3>
                   <p>Essential in meetings, presentations, and networking</p>
-                </div>
-                <div className="importance-icon ms-auto">
-                  <i className="fas fa-chart-line"></i>
                 </div>
               </div>
             </div>
@@ -1993,6 +1986,15 @@ const SpectrumPage = () => {
         <meta name="description" content="SPECTRUM's premier coaching for competitive exams NEET and IIT-JEE. Specialized curriculum and expert mentorship for medical and engineering aspirants." />
         <meta name="keywords" content="NEET coaching, IIT-JEE preparation, medical entrance, engineering entrance, SPECTRUM education" />
         <link rel="canonical" href={getCanonicalUrl("/courses/spectrum")} />
+        <style type="text/css">{`
+          .spectrum-page .academic-programs .program-icon {
+            transition: all 0.3s ease;
+          }
+          .spectrum-page .academic-programs .academic-program-card:hover .program-icon {
+            background-color: #2a50a2;
+            color: white;
+          }
+        `}</style>
       </Helmet>
       <main className="container">
         <Breadcrumbs 

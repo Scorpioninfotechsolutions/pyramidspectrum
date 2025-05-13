@@ -38,9 +38,9 @@ html body .all-courses h1 {
 .pyramid-page .text-black {
   color: #000;
 }
-.pyramid-page{
+/* .pyramid-page{
   background: rgba(248, 147, 31, 0.1);
-}
+} */
 
 .pyramid-page .text-primary,
 .pyramid-page h2,
@@ -243,19 +243,24 @@ html body .courses-page .page-header p {
 
 /* Pyramid specific overrides for program icon */
 .pyramid-page .program-icon {
-  background-color: rgba(248, 147, 31, 0.1);
-  color: #f8931f;
+  background-color: #f8931f;
+  color: black;
 }
 
 .academic-program-card:hover .program-icon {
-  background-color: #2a50a2;
-  color: #fff;
+  background-color: black;
+  color: #f8931f;
+}
+
+.academic-spectrum-card:hover .program-icon {
+  background-color: red;
+  color: green;
 }
 
 /* Pyramid specific overrides for hovering program icon */
 .pyramid-page .academic-program-card:hover .program-icon {
-  background-color: #f8931f;
-  color: #fff;
+  background-color: black;
+  color: #f8931f;
 }
 
 .academic-program-card h3 {
@@ -371,7 +376,12 @@ html body .courses-page .page-header p {
 
 /* Pyramid specific overrides for course icon */
 .pyramid-page .pd-course-card .course-icon {
-  background-color: rgba(248, 147, 31, 0.1);
+  background-color: #f8931f;
+  color: black;
+}
+
+.pyramid-page .pd-course-card .course-icon:hover {
+  background-color: black;
   color: #f8931f;
 }
 
@@ -382,8 +392,8 @@ html body .courses-page .page-header p {
 
 /* Pyramid specific overrides for hovering course icon */
 .pyramid-page .pd-course-card:hover .course-icon {
-  background-color: #f8931f;
-  color: #fff;
+  background-color: black;
+  color: #f8931f;
 }
 
 .pd-course-card h3 {
@@ -1935,8 +1945,9 @@ html body .courses-page .course-tiles {
 }
 
 .pyramid-card .category-icon {
-  color: #f8931f;
-  background-color: rgba(248, 147, 31, 0.1);
+  color: black;
+  /* background-color: rgba(248, 147, 31, 0.1); */
+  background-color: #f8931f;
 }
 
 .category-card h3 {
@@ -2449,9 +2460,9 @@ html body .courses-page .course-tiles {
 }
 
 /* Additional Pyramid page color overrides */
-.spoken-english-page {
+/* .spoken-english-page {
   background: rgba(248, 147, 31, 0.1);
-}
+} */
 
 .spoken-english-page .text-primary,
 .spoken-english-page h2,
@@ -2491,7 +2502,8 @@ html body .courses-page .course-tiles {
 }
 
 .spoken-english-page .importance-icon {
-  color: #f8931f;
+  color: black;
+  background-color: #f8931f;
 }
 
 .spoken-english-page .importance-contact-btn {
@@ -2523,7 +2535,7 @@ html body .courses-page .course-tiles {
 
 .spoken-english-page .pd-course-card:hover .course-icon {
   background-color: #f8931f;
-  color: #fff;
+  color: black;
 }
 
 .spoken-english-page .section .accordion-button,
@@ -2545,12 +2557,14 @@ html body .courses-page .course-tiles {
 
 /* Additional overrides for Spoken English page elements */
 .spoken-english-page .course-level-icon {
-  background-color: rgba(248, 147, 31, 0.1);
+  /* background-color: rgba(248, 147, 31, 0.1); */
+  background-color: #f8931f;
 }
 
 .spoken-english-page .course-level-icon i {
-  color: #f8931f;
+  color: black !important;
 }
+
 
 .spoken-english-page .english-course-card {
   border-top: 4px solid #f8931f;

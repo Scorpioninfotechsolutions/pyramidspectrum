@@ -244,13 +244,13 @@ const AboutPage: React.FC = () => {
             <div className="col-md-6 mb-3">
               <div className="location-card">
                 <h3>Vellore</h3>
-                <p className="mb-0">Officer's Line, City Centre, Opp. Voorhees School</p>
+                <p className="mb-0">City Centre, Officer's Line (Opp. Voorhees School). Vellore - 632001</p>
               </div>
             </div>
             <div className="col-md-6 mb-3">
               <div className="location-card">
                 <h3>Katpadi</h3>
-                <p className="mb-0">Jagannathan Nagar, Gandhi Nagar, Near Auxilium College</p>
+                <p className="mb-0">Jagannathan Nagar, Gandhinagar (Near Auxilium College). Vellore - 632006</p>
               </div>
             </div>
           </div>

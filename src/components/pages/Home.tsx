@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import './Home.css';
 import '../common/CarouselControls.css';
@@ -24,6 +24,14 @@ const Home: React.FC = () => {
 
   // Add state to track course card visibility
   const [initialCardsSet, setInitialCardsSet] = useState(false);
+  
+  // Add refs for course carousel containers
+  const onlineCarouselRef = useRef<HTMLDivElement>(null);
+  const offlineCarouselRef = useRef<HTMLDivElement>(null);
+  
+  // Add state to track hover state for auto-scrolling pause
+  const [onlineCarouselHovered, setOnlineCarouselHovered] = useState(false);
+  const [offlineCarouselHovered, setOfflineCarouselHovered] = useState(false);
 
   const handleTestimonialSelect = (selectedIndex: number) => {
     setTestimonialIndex(selectedIndex);
@@ -343,6 +351,133 @@ const Home: React.FC = () => {
     }
   };
 
+  // Function to navigate to next course card for online tab
+  const navigateToNextOnlineCourse = useCallback(() => {
+    if (onlineCarouselHovered) return; // Skip if hovered
+    
+    const items = document.querySelectorAll('[data-tab="online"].course-option');
+    const totalItems = items.length;
+    const visibleItems = Array.from(items).filter(item => !item.classList.contains('d-none'));
+    const lastVisibleIndex = parseInt(visibleItems[visibleItems.length - 1].getAttribute('data-course-index') || '0');
+    
+    if (lastVisibleIndex < totalItems - 1) {
+      // Not at the end, go to next items
+      items.forEach((item, idx) => {
+        const element = item as HTMLElement;
+        if (window.innerWidth >= 768) {
+          // On larger screens, we show 2 cards
+          if (idx > lastVisibleIndex && idx <= lastVisibleIndex + 2) {
+            element.classList.remove('d-none');
+          } else {
+            element.classList.add('d-none');
+          }
+        } else {
+          // On smaller screens, we show 1 card
+          if (idx === lastVisibleIndex + 1) {
+            element.classList.remove('d-none');
+          } else {
+            element.classList.add('d-none');
+          }
+        }
+      });
+    } else {
+      // At the end, loop to the beginning
+      items.forEach((item, idx) => {
+        const element = item as HTMLElement;
+        if (window.innerWidth >= 768) {
+          // On larger screens, show first 2 cards
+          if (idx < 2) {
+            element.classList.remove('d-none');
+          } else {
+            element.classList.add('d-none');
+          }
+        } else {
+          // On smaller screens, show first card
+          if (idx === 0) {
+            element.classList.remove('d-none');
+          } else {
+            element.classList.add('d-none');
+          }
+        }
+      });
+    }
+  }, [onlineCarouselHovered]);
+
+  // Function to navigate to next course card for offline tab
+  const navigateToNextOfflineCourse = useCallback(() => {
+    if (offlineCarouselHovered) return; // Skip if hovered
+    
+    const items = document.querySelectorAll('[data-tab="offline"].course-option');
+    const totalItems = items.length;
+    const visibleItems = Array.from(items).filter(item => !item.classList.contains('d-none'));
+    const lastVisibleIndex = parseInt(visibleItems[visibleItems.length - 1].getAttribute('data-course-index') || '0');
+    
+    if (lastVisibleIndex < totalItems - 1) {
+      // Not at the end, go to next items
+      items.forEach((item, idx) => {
+        const element = item as HTMLElement;
+        if (window.innerWidth >= 768) {
+          // On larger screens, we show 2 cards
+          if (idx > lastVisibleIndex && idx <= lastVisibleIndex + 2) {
+            element.classList.remove('d-none');
+          } else {
+            element.classList.add('d-none');
+          }
+        } else {
+          // On smaller screens, we show 1 card
+          if (idx === lastVisibleIndex + 1) {
+            element.classList.remove('d-none');
+          } else {
+            element.classList.add('d-none');
+          }
+        }
+      });
+    } else {
+      // At the end, loop to the beginning
+      items.forEach((item, idx) => {
+        const element = item as HTMLElement;
+        if (window.innerWidth >= 768) {
+          // On larger screens, show first 2 cards
+          if (idx < 2) {
+            element.classList.remove('d-none');
+          } else {
+            element.classList.add('d-none');
+          }
+        } else {
+          // On smaller screens, show first card
+          if (idx === 0) {
+            element.classList.remove('d-none');
+          } else {
+            element.classList.add('d-none');
+          }
+        }
+      });
+    }
+  }, [offlineCarouselHovered]);
+
+  // Add useEffect for auto-scrolling course carousels
+  useEffect(() => {
+    // Set up auto-scrolling timer for online courses
+    const onlineScrollTimer = setInterval(() => {
+      if (activeTab === 'online' && !onlineCarouselHovered) {
+        navigateToNextOnlineCourse();
+      }
+    }, 2000);
+    
+    // Set up auto-scrolling timer for offline courses
+    const offlineScrollTimer = setInterval(() => {
+      if (activeTab === 'offline' && !offlineCarouselHovered) {
+        navigateToNextOfflineCourse();
+      }
+    }, 2000);
+    
+    // Clean up timers on unmount
+    return () => {
+      clearInterval(onlineScrollTimer);
+      clearInterval(offlineScrollTimer);
+    };
+  }, [activeTab, onlineCarouselHovered, offlineCarouselHovered, navigateToNextOnlineCourse, navigateToNextOfflineCourse]);
+
   return (
     <div className="home-page">
       <Helmet>
@@ -572,7 +707,12 @@ const Home: React.FC = () => {
                     <div className={`tab-content ${activeTab === 'online' ? 'active' : ''} ${tabDirection}`}>
                       <h3>Discover the perfect online course</h3>
                       
-                      <div className="course-carousel position-relative">
+                      <div 
+                        className="course-carousel position-relative" 
+                        ref={onlineCarouselRef}
+                        onMouseEnter={() => setOnlineCarouselHovered(true)}
+                        onMouseLeave={() => setOnlineCarouselHovered(false)}
+                      >
                         <div className="course-options">
                           {/* We'll only show the first 2 visible cards at a time */}
                           {[
@@ -710,7 +850,12 @@ const Home: React.FC = () => {
                     <div className={`tab-content ${activeTab === 'offline' ? 'active' : ''} ${tabDirection}`}>
                       <h3>Explore our offline classroom programs</h3>
                       
-                      <div className="course-carousel position-relative">
+                      <div 
+                        className="course-carousel position-relative"
+                        ref={offlineCarouselRef}
+                        onMouseEnter={() => setOfflineCarouselHovered(true)}
+                        onMouseLeave={() => setOfflineCarouselHovered(false)}
+                      >
                         <div className="course-options">
                           {/* We'll only show the first 2 visible cards at a time */}
                           {[
