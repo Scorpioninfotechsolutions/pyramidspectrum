@@ -6,7 +6,7 @@ import './ContactPage.css';
 import Breadcrumbs from '../common/Breadcrumbs';
 import AnimatedButton from '../common/AnimatedButton';
 import CollisionButton from '../common/CollisionButton';
-import ImageCarousel from '../common/ImageCarousel';
+// import ImageCarousel from '../common/ImageCarousel'; // Commented out as carousel is hidden
 import Loader from '../common/Loader';
 import { getCanonicalUrl } from '../../utils/seoUtils';
 
@@ -213,7 +213,8 @@ const ContactPage: React.FC = () => {
           <p>Get in touch with Spectrum by <b style={{ color: '#2a50a2' }}>Pyramid Academy</b> for admissions, queries, and support</p>
         </div>
          
-        <div className="section map-section" style={{ marginBottom: '20px' }}>
+        {/* Image carousel section hidden as requested */}
+        {/* <div className="section map-section" style={{ marginBottom: '20px' }}>
           <div className="map-container">
             <ImageCarousel 
               slides={[
@@ -247,7 +248,7 @@ const ContactPage: React.FC = () => {
               className="contact-image-carousel"
             />
           </div>
-        </div>
+        </div> */}
         
         <div className="section contact-wrapper">
           <div className="row">
