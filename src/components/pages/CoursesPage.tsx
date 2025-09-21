@@ -264,7 +264,7 @@ const NEETCoursePage = () => {
                 <div className="d-flex justify-content-center mt-4">
                   <AnimatedButton 
                     text="Enroll Now"
-                    href="/course-registration"
+                    href="https://careerpoint.ac.in/center/vellore"
                     className="neet-contact-btn"
                   />
                 </div>
@@ -273,7 +273,7 @@ const NEETCoursePage = () => {
             <div className="col-lg-6 col-md-12">
               <div className="online-coaching-image">
                 <img 
-                  src="/images/banner/NEET.png" 
+                  src="/images/banner/neet.webp" 
                   alt="SPECTRUM's Expert NEET Online Coaching Program with Proven Results" 
                   className="img-fluid"
                 />
@@ -319,7 +319,7 @@ const NEETCoursePage = () => {
                 <div className="text-center mt-4">
                   <CollisionButton 
                     text="Enquire Now"
-                    href="/contact"
+                    href="https://careerpoint.ac.in/center/vellore"
                     className="px-4"
                   />
                 </div>
@@ -494,7 +494,7 @@ const JEECoursePage = () => {
                 <div className="d-flex mt-4">
                   <AnimatedButton 
                     text="Enroll Now"
-                    href="/course-registration"
+                    href="https://careerpoint.ac.in/center/vellore"
                     className="jee-callback-btn me-3"
                   />
                 </div>
@@ -503,7 +503,7 @@ const JEECoursePage = () => {
             <div className="col-lg-6 col-md-12">
               <div className="online-coaching-image">
                 <img 
-                  src="/images/banner/IIT_JEE.png" 
+                  src="/images/banner/iit-jee.jpg" 
                   alt="SPECTRUM's IIT-JEE Online Coaching with Strategic Preparation Methods" 
                   className="img-fluid"
                 />
@@ -549,7 +549,7 @@ const JEECoursePage = () => {
                 <div className="text-center mt-4">
                   <CollisionButton 
                     text="Enquire Now"
-                    href="/contact"
+                    href="https://careerpoint.ac.in/center/vellore"
                     className="px-4"
                   />
                 </div>
@@ -1118,7 +1118,7 @@ const BasicEnglishPage = () => {
             <div className="col-lg-5 col-md-12">
               <div className="course-image">
                 <img 
-                  src="/images/banner/english.jpeg" 
+                  src="/images/banner/basic-english.jpg" 
                   alt="SPECTRUM's Basic English Course for Beginners" 
                   className="img-fluid rounded shadow"
                   onError={(e) => {
@@ -1276,7 +1276,7 @@ const AdvancedEnglishPage = () => {
             <div className="col-lg-5 col-md-12">
               <div className="course-image">
                 <img 
-                  src="/images/banner/english.jpeg" 
+                  src="/images/banner/advanced-english.jpg" 
                   alt="SPECTRUM's Advanced English Course for Professional Communication" 
                   className="img-fluid rounded shadow"
                   onError={(e) => {
@@ -1439,7 +1439,7 @@ const PracticalEnglishPage = () => {
             <div className="col-lg-5 col-md-12">
               <div className="course-image">
                 <img 
-                  src="/images/banner/english.jpeg" 
+                  src="/images/banner/practical-english.jpg" 
                   alt="SPECTRUM's Practical English Course for Real-World Applications" 
                   className="img-fluid rounded shadow"
                   onError={(e) => {
@@ -1603,7 +1603,7 @@ const FoundationProgramPage = () => {
             </div>
             <div className="col-lg-5 col-md-12">
               <div className="course-image shadow">
-                <img src="/images/banner/Foundation.png" alt="Foundation Program" className="img-fluid rounded" />
+                <img src="/images/banner/Foundation.jpg" alt="Foundation Program" className="img-fluid rounded" />
               </div>
             </div>
           </div>
@@ -1817,7 +1817,7 @@ const PowerProgramPage = () => {
             </div>
             <div className="col-lg-5 col-md-12">
               <div className="course-image shadow">
-                <img src="/images/banner/power.png" alt="Power Program" className="img-fluid rounded" />
+                <img src="/images/banner/power.webp" alt="Power Program" className="img-fluid rounded" />
               </div>
             </div>
           </div>

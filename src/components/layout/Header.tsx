@@ -230,6 +230,17 @@ const Header: React.FC = () => {
               </li>
 
               <li className="menu-item">
+                <a 
+                  href="https://careerpoint.ac.in/center/vellore" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  onClick={handleMobileLinkClick}
+                >
+                  NEET | JEE
+                </a>
+              </li>
+
+              <li className="menu-item">
                 <Link to="/test-series" onClick={handleMobileLinkClick}>Test Series</Link>
               </li>
 

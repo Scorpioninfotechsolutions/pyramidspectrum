@@ -13,9 +13,9 @@
 }
 
 .ad-popup-container {
-  background-color: white;
+  background-color: transparent;
   border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
   max-width: 500px;
   width: 90%;
   position: relative;
@@ -40,12 +40,13 @@
   align-items: center;
   z-index: 2;
   transition: all 0.3s ease;
-  color: #c26701;
+  color: #2e3191;
 }
 
 .ad-popup-close:hover {
   background-color: rgba(255, 255, 255, 1);
   transform: scale(1.1);
+  font-size: 28px;
 }
 
 .ad-popup-content {
@@ -61,6 +62,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 0 0 10px 10px;
+  backdrop-filter: blur(10px);
 }
 
 .ad-popup-image {
@@ -68,8 +72,7 @@
   height: auto;
   object-fit: cover;
   /* margin-bottom: 15px; */
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+  border-radius: 10px 10px 0 0;
 }
 
 .ad-popup-title {
@@ -77,14 +80,14 @@
   font-weight: 900;
   margin-bottom: 10px;
   /* color: #333; */
-  color: #f48d03;
+  color: #2e3191;
   text-align: center;
 }
 
 .ad-popup-description {
   font-size: 1rem;
   /* color: #666; */
-  color: #f48d03;
+  color: #2e3191;
   font-weight: 600;
   margin-bottom: 20px;
   text-align: center;
@@ -93,8 +96,8 @@
 
 .ad-popup-register-btn {
   /* background-color: #2a50a2; */
-  background-color: #f48d03;
-  color: white;
+  background-color: #ffb901;
+  color: #2e3191;
   font-weight: bold;
   border: none;
   border-radius: 25px;
@@ -113,10 +116,10 @@
 
 .ad-popup-register-btn:hover {
   /* background-color: #1a3b8f; */
-  background-color: #c26701;
+  background-color: #ffb901;
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-  color: white;
+  color: #2e3191;
 }
 
 @keyframes fadeIn {

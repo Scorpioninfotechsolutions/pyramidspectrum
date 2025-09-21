@@ -147,7 +147,7 @@ const StudyMaterialsHome = () => {
             <div className="col-md-6">
               <div className="course-card">
                 <div className="course-img">
-                  <img src="/images/handwriting-materials.webp" alt="Handwriting Materials" />
+                  <img src="/images/handwriting-materials.jpg" alt="Handwriting Materials" />
                 </div>
                 <div className="course-content">
                   <h3>Handwriting Practice Sheets</h3>
@@ -167,7 +167,8 @@ const StudyMaterialsHome = () => {
             <div className="col-md-6">
               <div className="course-card">
                 <div className="course-img">
-                  <img src="/images/calligraphy-resources.webp" alt="Calligraphy Materials" />
+                  <img src="/images/calligraphy-resources.jpg
+                  " alt="Calligraphy Materials" />
                 </div>
                 <div className="course-content">
                   <h3>Calligraphy Resources</h3>

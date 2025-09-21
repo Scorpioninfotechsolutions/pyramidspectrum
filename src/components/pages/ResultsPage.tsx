@@ -70,42 +70,42 @@ const ResultsHome = () => {
   const successHighlights = [
     {
       id: 1,
-      image: "/images/award/award-1.png",
+      image: "/images/award/award-1.webp",
       title: "Academic Excellence Award",
       description: "Our annual celebration recognizing outstanding academic achievements.",
       alt: "Achievement Celebration"
     },
     {
       id: 2,
-      image: "/images/award/award-2.png",
+      image: "/images/award/award-2.jpg",
       title: "Spoken English Award",
       description: "Students showcasing their communication skills after completion.",
       alt: "Spoken English Batch"
     },
     {
       id: 3,
-      image: "/images/award/award-3.png",
+      image: "/images/award/award-3.jpg",
       title: "Calligraphy Contest Winners",
       description: "Students displaying their artistic talents in our competition.",
       alt: "Calligraphy Contest"
     },
     {
       id: 4,
-      image: "/images/award/award-4.png",
+      image: "/images/award/award-4.jpg",
       title: "JEE Advanced Toppers",
       description: "Our students celebrating their success in JEE Advanced 2023.",
       alt: "JEE Toppers"
     },
     {
       id: 5,
-      image: "/images/award/award-5.png",
+      image: "/images/award/award-5.jpg",
       title: "NEET-UG Achievers",
       description: "Record-breaking results in the recent NEET examinations.",
       alt: "NEET Achievers"
     },
     {
       id: 6,
-      image: "/images/award/award-6.png",
+      image: "/images/award/award-6.jpg",
       title: "Student Recognition Day",
       description: "Celebrating all-round excellence in academics and extracurriculars.",
       alt: "Student Recognition"
@@ -457,7 +457,7 @@ const ResultsHome = () => {
                 <div className="text-center mt-auto">
                   <CollisionButton 
                     text="Register Now"
-                    href="/course-registration"
+                    href="https://careerpoint.ac.in/center/vellore"
                   />
                 </div>
               </div>

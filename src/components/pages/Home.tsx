@@ -573,7 +573,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner/banner-1.jpeg" 
+                          src="/images/banner/banner-1.jpg" 
                           alt="Spoken English" 
                           className="scholarship-slide-img" 
                         />
@@ -582,7 +582,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner/banner-2.jpeg" 
+                          src="/images/banner/banner-2.jpg" 
                           alt="Foundation Program" 
                           className="scholarship-slide-img" 
                         />
@@ -591,7 +591,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner/banner-3.jpeg" 
+                          src="/images/banner/banner-3.jpg" 
                           alt="Calligraphy" 
                           className="scholarship-slide-img" 
                         />
@@ -600,7 +600,7 @@ const Home: React.FC = () => {
                     <Carousel.Item>
                       <div className="scholarship-slide">
                         <img 
-                          src="/images/banner/banner-4.jpeg" 
+                          src="/images/banner/banner-4.jpg" 
                           alt="NEET" 
                           className="scholarship-slide-img" 
                         />
